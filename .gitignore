@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.npm-cache/
+playwright-report/
+test-results/
+.impeccable/config.local.json
+replica-skill/
+.env
+.env.*
+!.env.example
+!.env.localhost.example
+!.env.anti-nuke.example

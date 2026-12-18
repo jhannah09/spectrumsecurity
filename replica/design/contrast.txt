@@ -1,0 +1,31 @@
+﻿  AAA   17.20:1  text                     on bg                   
+  AAA   10.79:1  text-muted               on bg                   
+  AAA   10.61:1  accent                   on bg                   
+  AAA    9.38:1  danger                   on bg                   
+  AAA   11.73:1  success                  on bg                   
+  AAA   13.97:1  warning                  on bg                   
+  AAA   15.37:1  text                     on surface              
+  AAA    9.64:1  text-muted               on surface              
+  AAA    9.48:1  accent                   on surface              
+  AAA    8.38:1  danger                   on surface              
+  AAA   10.48:1  success                  on surface              
+  AAA   12.48:1  warning                  on surface              
+  AAA   12.23:1  text                     on raised               
+  AAA    7.68:1  text-muted               on raised               
+  AAA    7.55:1  accent                   on raised               
+  AA     6.67:1  danger                   on raised               
+  AAA    8.34:1  success                  on raised               
+  AAA    9.93:1  warning                  on raised               
+  PASS   7.27:1  border-input             on bg                   ui
+  PASS   6.49:1  border-input             on surface              ui
+  PASS   5.17:1  border-input             on raised               ui
+  PASS  11.70:1  focus                    on bg                   ui
+  PASS  10.45:1  focus                    on surface              ui
+  PASS   8.32:1  focus                    on raised               ui
+  PASS  10.61:1  accent                   on bg                   ui
+  PASS   9.48:1  accent                   on surface              ui
+  PASS   7.55:1  accent                   on raised               ui
+  AAA    9.87:1  on-accent                on accent               
+  AAA    8.73:1  on-accent                on danger               
+
+  29 pairs, 0 failing AA

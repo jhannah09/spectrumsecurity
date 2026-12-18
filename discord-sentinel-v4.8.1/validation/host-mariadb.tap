@@ -1,0 +1,4563 @@
+TAP version 13
+# Subtest: routed alerts freshly verify privacy and permissions and never mention users
+ok 1 - routed alerts freshly verify privacy and permissions and never mention users
+  ---
+  duration_ms: 5.818259
+  type: 'test'
+  ...
+# Subtest: changed privacy or unavailable bot permissions block security alert delivery
+ok 2 - changed privacy or unavailable bot permissions block security alert delivery
+  ---
+  duration_ms: 3.356821
+  type: 'test'
+  ...
+# Subtest: alert messages redact credentials and bound text before sending
+ok 3 - alert messages redact credentials and bound text before sending
+  ---
+  duration_ms: 0.571998
+  type: 'test'
+  ...
+# Subtest: notification backlog is bounded and returns without waiting for Discord
+ok 4 - notification backlog is bounded and returns without waiting for Discord
+  ---
+  duration_ms: 11.566805
+  type: 'test'
+  ...
+# Subtest: managed logs reject extra View Channel grants even when everyone stays denied
+ok 5 - managed logs reject extra View Channel grants even when everyone stays denied
+  ---
+  duration_ms: 2.758555
+  type: 'test'
+  ...
+# Subtest: only known security alert categories can be selected
+ok 6 - only known security alert categories can be selected
+  ---
+  duration_ms: 1.706128
+  type: 'test'
+  ...
+# Subtest: all and category routes are selected with no duplicates
+ok 7 - all and category routes are selected with no duplicates
+  ---
+  duration_ms: 0.235572
+  type: 'test'
+  ...
+# Subtest: routed messages are bounded to configured maximum
+ok 8 - routed messages are bounded to configured maximum
+  ---
+  duration_ms: 0.952156
+  type: 'test'
+  ...
+# Subtest: join batch messages are bounded and numeric
+ok 9 - join batch messages are bounded and numeric
+  ---
+  duration_ms: 0.368521
+  type: 'test'
+  ...
+# Subtest: join batch output never includes invalid user IDs
+ok 10 - join batch output never includes invalid user IDs
+  ---
+  duration_ms: 0.161497
+  type: 'test'
+  ...
+# Subtest: detection channel receives raid, spam and nuke signals while unrelated moderation stays separate
+ok 11 - detection channel receives raid, spam and nuke signals while unrelated moderation stays separate
+  ---
+  duration_ms: 0.215254
+  type: 'test'
+  ...
+# Subtest: automatic log setup uses the joined guild and freshly reported owner without a gate configuration
+ok 12 - automatic log setup uses the joined guild and freshly reported owner without a gate configuration
+  ---
+  duration_ms: 5.94003
+  type: 'test'
+  ...
+# Subtest: freshly returned ownership takes precedence over stale cached owner metadata
+ok 13 - freshly returned ownership takes precedence over stale cached owner metadata
+  ---
+  duration_ms: 0.347422
+  type: 'test'
+  ...
+# Subtest: duplicate startup/join deliveries coalesce while setup is in flight
+ok 14 - duplicate startup/join deliveries coalesce while setup is in flight
+  ---
+  duration_ms: 5.247064
+  type: 'test'
+  ...
+# Subtest: queued automatic setup rechecks ownership before invoking resource creation
+ok 15 - queued automatic setup rechecks ownership before invoking resource creation
+  ---
+  duration_ms: 1.422908
+  type: 'test'
+  ...
+# Subtest: invalid or unjoined guild IDs never invoke log setup
+ok 16 - invalid or unjoined guild IDs never invoke log setup
+  ---
+  duration_ms: 0.498105
+  type: 'test'
+  ...
+# Subtest: missing or mismatched fresh guild identity prevents resource creation
+ok 17 - missing or mismatched fresh guild identity prevents resource creation
+  ---
+  duration_ms: 3.539381
+  type: 'test'
+  ...
+# Subtest: pre-ready enqueues wait and start after a ready enqueue without duplication
+ok 18 - pre-ready enqueues wait and start after a ready enqueue without duplication
+  ---
+  duration_ms: 0.345836
+  type: 'test'
+  ...
+# Subtest: transient read failures retry with a fixed budget and release their slot between attempts
+ok 19 - transient read failures retry with a fixed budget and release their slot between attempts
+  ---
+  duration_ms: 2.831753
+  type: 'test'
+  ...
+# Subtest: a transient pre-creation setup failure can recover without duplicate successful setup
+ok 20 - a transient pre-creation setup failure can recover without duplicate successful setup
+  ---
+  duration_ms: 1.115902
+  type: 'test'
+  ...
+# Subtest: known permission errors and uncertain creation outcomes require review without automatic retry
+ok 21 - known permission errors and uncertain creation outcomes require review without automatic retry
+  ---
+  duration_ms: 1.441351
+  type: 'test'
+  ...
+# Subtest: automatic setup queue rejects overflow while preserving its configured concurrency
+ok 22 - automatic setup queue rejects overflow while preserving its configured concurrency
+  ---
+  duration_ms: 1.211079
+  type: 'test'
+  ...
+# Subtest: guild removal during fresh lookup prevents later creation
+ok 23 - guild removal during fresh lookup prevents later creation
+  ---
+  duration_ms: 0.756956
+  type: 'test'
+  ...
+# Subtest: stop clears pending work and retry timers, and does not start a new create after an in-flight read
+ok 24 - stop clears pending work and retry timers, and does not start a new create after an in-flight read
+  ---
+  duration_ms: 1.831195
+  type: 'test'
+  ...
+# Subtest: invalid queue bounds fail immediately
+ok 25 - invalid queue bounds fail immediately
+  ---
+  duration_ms: 0.566429
+  type: 'test'
+  ...
+# Subtest: queue diagnostics redact the connected bot token even when it is absent from process environment
+ok 26 - queue diagnostics redact the connected bot token even when it is absent from process environment
+  ---
+  duration_ms: 0.664404
+  type: 'test'
+  ...
+# Subtest: automatic setup completion receives the actual result after resources finish
+ok 27 - automatic setup completion receives the actual result after resources finish
+  ---
+  duration_ms: 0.177549
+  type: 'test'
+  ...
+# Subtest: MariaDB and SDK automatic logs create private channels once and corroborate early own audits
+    # Subtest: startup discovery creates all ten private logs before gate setup, coalesces repeats and ignores exact early own audits
+    ok 1 - startup discovery creates all ten private logs before gate setup, coalesces repeats and ignores exact early own audits
+      ---
+      duration_ms: 443.987103
+      type: 'test'
+      ...
+    # Subtest: actual SDK delivery fails closed for changed managed privacy, and a copied creation reason cannot suppress a different target
+    ok 2 - actual SDK delivery fails closed for changed managed privacy, and a copied creation reason cannot suppress a different target
+      ---
+      duration_ms: 273.491572
+      type: 'test'
+      ...
+    # Subtest: a lost actual SDK creation response leaves review and cannot be replayed by another setup attempt
+    ok 3 - a lost actual SDK creation response leaves review and cannot be replayed by another setup attempt
+      ---
+      duration_ms: 23.090032
+      type: 'test'
+      ...
+    1..3
+ok 28 - MariaDB and SDK automatic logs create private channels once and corroborate early own audits
+  ---
+  duration_ms: 818.28131
+  type: 'test'
+  ...
+# Subtest: AutoMod configuration uses installed SDK channel lookup and create serializers with a real snowflake
+ok 29 - AutoMod configuration uses installed SDK channel lookup and create serializers with a real snowflake
+  ---
+  duration_ms: 19.507619
+  type: 'test'
+  ...
+# Subtest: installed SDK AutoMod edits preserve rule IDs and serialize alert actions when enabling enforcement
+ok 30 - installed SDK AutoMod edits preserve rule IDs and serialize alert actions when enabling enforcement
+  ---
+  duration_ms: 11.003329
+  type: 'test'
+  ...
+# Subtest: fresh public or unusable alert channels are rejected before native journals or rule writes
+ok 31 - fresh public or unusable alert channels are rejected before native journals or rule writes
+  ---
+  duration_ms: 4.144025
+  type: 'test'
+  ...
+# Subtest: malformed alert channel configuration cannot become a native rule or running journal
+ok 32 - malformed alert channel configuration cannot become a native rule or running journal
+  ---
+  duration_ms: 1.41812
+  type: 'test'
+  ...
+# Subtest: balanced plan observes mention raids and spam without blocking by default
+ok 33 - balanced plan observes mention raids and spam without blocking by default
+  ---
+  duration_ms: 1.716715
+  type: 'test'
+  ...
+# Subtest: strict enforcement adds all requested native presets and message blocking
+ok 34 - strict enforcement adds all requested native presets and message blocking
+  ---
+  duration_ms: 0.599307
+  type: 'test'
+  ...
+# Subtest: canonicalization normalizes SDK defaults, collection IDs and action order
+ok 35 - canonicalization normalizes SDK defaults, collection IDs and action order
+  ---
+  duration_ms: 6.958012
+  type: 'test'
+  ...
+# Subtest: every native create is preceded by durable planned and running journal writes
+ok 36 - every native create is preceded by durable planned and running journal writes
+  ---
+  duration_ms: 1.7835
+  type: 'test'
+  ...
+# Subtest: repeated identical setup does not mutate rules or add duplicates
+ok 37 - repeated identical setup does not mutate rules or add duplicates
+  ---
+  duration_ms: 0.641432
+  type: 'test'
+  ...
+# Subtest: mode changes update only unchanged owned rule IDs after journal writes
+ok 38 - mode changes update only unchanged owned rule IDs after journal writes
+  ---
+  duration_ms: 1.836592
+  type: 'test'
+  ...
+# Subtest: switching strict to balanced disables the owned language rule without deleting it
+ok 39 - switching strict to balanced disables the owned language rule without deleting it
+  ---
+  duration_ms: 0.756196
+  type: 'test'
+  ...
+# Subtest: an unrelated rule claiming the same native trigger is preserved
+ok 40 - an unrelated rule claiming the same native trigger is preserved
+  ---
+  duration_ms: 0.597605
+  type: 'test'
+  ...
+# Subtest: rule names never establish ownership and external drift blocks edits and disabling
+ok 41 - rule names never establish ownership and external drift blocks edits and disabling
+  ---
+  duration_ms: 2.9788
+  type: 'test'
+  ...
+# Subtest: running and review operations are never blindly retried after a restart
+ok 42 - running and review operations are never blindly retried after a restart
+  ---
+  duration_ms: 0.796997
+  type: 'test'
+  ...
+# Subtest: tracked rules are re-fetched before mutation so a late administrator edit is preserved
+ok 43 - tracked rules are re-fetched before mutation so a late administrator edit is preserved
+  ---
+  duration_ms: 0.741009
+  type: 'test'
+  ...
+# Subtest: an ambiguous create failure is journaled for review and cannot cause duplicate rules
+ok 44 - an ambiguous create failure is journaled for review and cannot cause duplicate rules
+  ---
+  duration_ms: 2.827447
+  type: 'test'
+  ...
+# Subtest: journal failure prevents a native mutation and private alert checks fail closed
+ok 45 - journal failure prevents a native mutation and private alert checks fail closed
+  ---
+  duration_ms: 0.439209
+  type: 'test'
+  ...
+# Subtest: unsupported APIs and missing Manage Server do not claim successful setup
+ok 46 - unsupported APIs and missing Manage Server do not claim successful setup
+  ---
+  duration_ms: 0.333889
+  type: 'test'
+  ...
+# Subtest: status reports verified rule IDs and disable touches only recorded owned rules
+ok 47 - status reports verified rule IDs and disable touches only recorded owned rules
+  ---
+  duration_ms: 0.73239
+  type: 'test'
+  ...
+# Subtest: only the owner can mutate; managers status uses a priority shared guild lock
+ok 48 - only the owner can mutate; managers status uses a priority shared guild lock
+  ---
+  duration_ms: 2.066223
+  type: 'test'
+  ...
+# Subtest: fresh AutoMod ownership authorizes the current owner despite stale cache and missing manager bits
+ok 49 - fresh AutoMod ownership authorizes the current owner despite stale cache and missing manager bits
+  ---
+  duration_ms: 5.989904
+  type: 'test'
+  ...
+# Subtest: a cached former AutoMod owner is denied before queuing or changing native rules
+ok 50 - a cached former AutoMod owner is denied before queuing or changing native rules
+  ---
+  duration_ms: 0.48869
+  type: 'test'
+  ...
+# Subtest: an ownership transfer while AutoMod waits for the lock blocks native mutation
+ok 51 - an ownership transfer while AutoMod waits for the lock blocks native mutation
+  ---
+  duration_ms: 0.462547
+  type: 'test'
+  ...
+# Subtest: unconfirmed AutoMod setup and failed owner lookup cannot perform native changes
+ok 52 - unconfirmed AutoMod setup and failed owner lookup cannot perform native changes
+  ---
+  duration_ms: 0.426218
+  type: 'test'
+  ...
+# Subtest: a fresh owner may inspect AutoMod without manager bits while managers retain read-only access
+ok 53 - a fresh owner may inspect AutoMod without manager bits while managers retain read-only access
+  ---
+  duration_ms: 0.515881
+  type: 'test'
+  ...
+# Subtest: command requires confirmation for mutation and defaults mode to observe
+ok 54 - command requires confirmation for mutation and defaults mode to observe
+  ---
+  duration_ms: 0.370801
+  type: 'test'
+  ...
+# Subtest: exact guild/actor/incident refusal remains visible even without a ban action row
+ok 55 - exact guild/actor/incident refusal remains visible even without a ban action row
+  ---
+  duration_ms: 3.044824
+  type: 'test'
+  ...
+# Subtest: current missing permission and hierarchy blockers are shown independently
+ok 56 - current missing permission and hierarchy blockers are shown independently
+  ---
+  duration_ms: 0.481965
+  type: 'test'
+  ...
+# Subtest: foreign guild, actor, incident, event type and stale refusal rows never leak into output
+ok 57 - foreign guild, actor, incident, event type and stale refusal rows never leak into output
+  ---
+  duration_ms: 0.553582
+  type: 'test'
+  ...
+# Subtest: cohort findings and invalid or conflicting identity return without database or REST calls
+ok 58 - cohort findings and invalid or conflicting identity return without database or REST calls
+  ---
+  duration_ms: 0.571227
+  type: 'test'
+  ...
+# Subtest: missing member is not represented as a confirmed ban or readiness success
+ok 59 - missing member is not represented as a confirmed ban or readiness success
+  ---
+  duration_ms: 0.350497
+  type: 'test'
+  ...
+# Subtest: journal failure still reports current readiness and fresh lookup failure never falls back to cached readiness
+ok 60 - journal failure still reports current readiness and fresh lookup failure never falls back to cached readiness
+  ---
+  duration_ms: 0.91801
+  type: 'test'
+  ...
+# Subtest: stored errors and lookup failures redact secrets, suppress line injection and bound the result
+ok 61 - stored errors and lookup failures redact secrets, suppress line injection and bound the result
+  ---
+  duration_ms: 1.256203
+  type: 'test'
+  ...
+# Subtest: owner and Sentinel exclusions and ordinary user-account type are displayed without changing state
+ok 62 - owner and Sentinel exclusions and ordinary user-account type are displayed without changing state
+  ---
+  duration_ms: 0.513772
+  type: 'test'
+  ...
+# Subtest: invalid incident timestamp omits the cutoff without dropping guild and incident scope
+ok 63 - invalid incident timestamp omits the cutoff without dropping guild and incident scope
+  ---
+  duration_ms: 0.492768
+  type: 'test'
+  ...
+# Subtest: MariaDB and SDK bot-attack flow preserves incidents while safely reconsidering unattempted bans
+    # Subtest: SDK audit deletion ingestion safely initializes missing defense configuration in observe mode without losing evidence
+    ok 1 - SDK audit deletion ingestion safely initializes missing defense configuration in observe mode without losing evidence
+      ---
+      duration_ms: 52.804287
+      type: 'test'
+      ...
+    # Subtest: a bot that first outranks Sentinel is banned on fresh evidence after role correction without replacing its incident
+    ok 2 - a bot that first outranks Sentinel is banned on fresh evidence after role correction without replacing its incident
+      ---
+      duration_ms: 72.775224
+      type: 'test'
+      ...
+    # Subtest: unbannable bots have durable bounded cooldowns and rolling budgets instead of repeated unbounded SDK work
+    ok 3 - unbannable bots have durable bounded cooldowns and rolling budgets instead of repeated unbounded SDK work
+      ---
+      duration_ms: 85.249802
+      type: 'test'
+      ...
+    # Subtest: a guild-wide recheck budget is durable and recovers on a later fresh event
+    ok 4 - a guild-wide recheck budget is durable and recovers on a later fresh event
+      ---
+      duration_ms: 66.671785
+      type: 'test'
+      ...
+    # Subtest: unfinished or unknown persisted ban statuses remain barriers to automatic repetition on later bot actions
+    ok 5 - unfinished or unknown persisted ban statuses remain barriers to automatic repetition on later bot actions
+      ---
+      duration_ms: 42.212838
+      type: 'test'
+      ...
+    # Subtest: an actual ambiguous SDK ban request leaves review and is never repeated by fresh attack evidence
+    ok 6 - an actual ambiguous SDK ban request leaves review and is never repeated by fresh attack evidence
+      ---
+      duration_ms: 34.193443
+      type: 'test'
+      ...
+    # Subtest: coordinated bot creates count toward guild defense but a bot ban still requires its own attributed threshold
+    ok 7 - coordinated bot creates count toward guild defense but a bot ban still requires its own attributed threshold
+      ---
+      duration_ms: 44.665412
+      type: 'test'
+      ...
+    # Subtest: deleted SDK channel_delete models fall back to exact audit correlation and one confirmed ban without audit Gateway delivery
+    ok 8 - deleted SDK channel_delete models fall back to exact audit correlation and one confirmed ban without audit Gateway delivery
+      ---
+      duration_ms: 35.603422
+      type: 'test'
+      ...
+    # Subtest: two rapid SDK Gateway channel_delete entries ban their confirmed bot executor through the audit handler
+    ok 9 - two rapid SDK Gateway channel_delete entries ban their confirmed bot executor through the audit handler
+      ---
+      duration_ms: 31.851024
+      type: 'test'
+      ...
+    # Subtest: fresh SDK Gateway channel_delete evidence resumes a hierarchy-blocked incident without repeating fallback
+    ok 10 - fresh SDK Gateway channel_delete evidence resumes a hierarchy-blocked incident without repeating fallback
+      ---
+      duration_ms: 44.999236
+      type: 'test'
+      ...
+    # Subtest: deleted SDK role_delete models fall back to exact audit correlation and one confirmed ban without audit Gateway delivery
+    ok 11 - deleted SDK role_delete models fall back to exact audit correlation and one confirmed ban without audit Gateway delivery
+      ---
+      duration_ms: 25.69671
+      type: 'test'
+      ...
+    # Subtest: two rapid SDK Gateway role_delete entries ban their confirmed bot executor through the audit handler
+    ok 12 - two rapid SDK Gateway role_delete entries ban their confirmed bot executor through the audit handler
+      ---
+      duration_ms: 24.239823
+      type: 'test'
+      ...
+    # Subtest: fresh SDK Gateway role_delete evidence resumes a hierarchy-blocked incident without repeating fallback
+    ok 13 - fresh SDK Gateway role_delete evidence resumes a hierarchy-blocked incident without repeating fallback
+      ---
+      duration_ms: 45.846769
+      type: 'test'
+      ...
+    # Subtest: an unbanned and readded bot needs a new post-ban deletion threshold before a separate confirmed ban
+    ok 14 - an unbanned and readded bot needs a new post-ban deletion threshold before a separate confirmed ban
+      ---
+      duration_ms: 95.243439
+      type: 'test'
+      ...
+    # Subtest: a resolved latest successor cannot make an older open incident suppress the next independently qualifying attack
+    ok 15 - a resolved latest successor cannot make an older open incident suppress the next independently qualifying attack
+      ---
+      duration_ms: 81.715615
+      type: 'test'
+      ...
+    # Subtest: resolving a confirmed incident cannot let late pre-ban evidence punish a returning bot
+    ok 16 - resolving a confirmed incident cannot let late pre-ban evidence punish a returning bot
+      ---
+      duration_ms: 51.570539
+      type: 'test'
+      ...
+    # Subtest: a repeat-attack incident can recheck a pure hierarchy refusal using only its own post-ban evidence
+    ok 17 - a repeat-attack incident can recheck a pure hierarchy refusal using only its own post-ban evidence
+      ---
+      duration_ms: 68.668758
+      type: 'test'
+      ...
+    # Subtest: 24 concurrent SDK bot messages alone produce disjoint metadata evidence and one confirmed ban without Message Content
+    ok 18 - 24 concurrent SDK bot messages alone produce disjoint metadata evidence and one confirmed ban without Message Content
+      ---
+      duration_ms: 43.797033
+      type: 'test'
+      ...
+    # Subtest: fresh SDK message bursts alone can resume a hierarchy-blocked incident after old audit evidence expires
+    ok 19 - fresh SDK message bursts alone can resume a hierarchy-blocked incident after old audit evidence expires
+      ---
+      duration_ms: 66.51834
+      type: 'test'
+      ...
+    1..19
+ok 64 - MariaDB and SDK bot-attack flow preserves incidents while safely reconsidering unattempted bans
+  ---
+  duration_ms: 1081.547673
+  type: 'test'
+  ...
+# Subtest: MariaDB attacking-bot ban journal, real authorization and restart safety
+    # Subtest: committed plan/running rows precede REST and applied bans survive reconnect without deleting history
+    ok 1 - committed plan/running rows precede REST and applied bans survive reconnect without deleting history
+      ---
+      duration_ms: 25.744244
+      type: 'test'
+      ...
+    # Subtest: the guild/incident uniqueness constraint prevents a second persistent ban action
+    ok 2 - the guild/incident uniqueness constraint prevents a second persistent ban action
+      ---
+      duration_ms: 16.325125
+      type: 'test'
+      ...
+    # Subtest: expected own-ban audits require a real matching action/incident join and narrow journal time
+    ok 3 - expected own-ban audits require a real matching action/incident join and narrow journal time
+      ---
+      duration_ms: 24.618665
+      type: 'test'
+      ...
+    # Subtest: a plan transaction rolls back if its security journal cannot persist
+    ok 4 - a plan transaction rolls back if its security journal cannot persist
+      ---
+      duration_ms: 8.04976
+      type: 'test'
+      ...
+    # Subtest: an ambiguous SDK ban persists review and never repeats after reconnect
+    ok 5 - an ambiguous SDK ban persists review and never repeats after reconnect
+      ---
+      duration_ms: 23.510651
+      type: 'test'
+      ...
+    # Subtest: a running action left by a process interruption does not resume against Discord
+    ok 6 - a running action left by a process interruption does not resume against Discord
+      ---
+      duration_ms: 9.406033
+      type: 'test'
+      ...
+    # Subtest: a lost acknowledgement preserves an actually applied row and does not issue another ban
+    ok 7 - a lost acknowledgement preserves an actually applied row and does not issue another ban
+      ---
+      duration_ms: 17.758678
+      type: 'test'
+      ...
+    # Subtest: a refusal before ban planning remains visible in the real database inspector
+    ok 8 - a refusal before ban planning remains visible in the real database inspector
+      ---
+      duration_ms: 8.963651
+      type: 'test'
+      ...
+    # Subtest: real policy and incident changes after plan commit block the pending ban
+    ok 9 - real policy and incident changes after plan commit block the pending ban
+      ---
+      duration_ms: 39.934719
+      type: 'test'
+      ...
+    1..9
+ok 65 - MariaDB attacking-bot ban journal, real authorization and restart safety
+  ---
+  duration_ms: 224.338681
+  type: 'test'
+  ...
+# Subtest: installed SDK serializes the committed bot ban to the exact target route and preserves history
+ok 66 - installed SDK serializes the committed bot ban to the exact target route and preserves history
+  ---
+  duration_ms: 23.035972
+  type: 'test'
+  ...
+# Subtest: a lower managed integration role does not exempt an attacking bot from a confirmed ban
+ok 67 - a lower managed integration role does not exempt an attacking bot from a confirmed ban
+  ---
+  duration_ms: 1.945986
+  type: 'test'
+  ...
+# Subtest: real SDK hierarchy rejects an attacking administrator bot above Sentinel without a ban request
+ok 68 - real SDK hierarchy rejects an attacking administrator bot above Sentinel without a ban request
+  ---
+  duration_ms: 2.560073
+  type: 'test'
+  ...
+# Subtest: real SDK permission data rejects missing Ban Members before requesting a ban
+ok 69 - real SDK permission data rejects missing Ban Members before requesting a ban
+  ---
+  duration_ms: 1.556942
+  type: 'test'
+  ...
+# Subtest: fresh SDK role refresh still blocks a ban if a previously cached permission was removed
+ok 70 - fresh SDK role refresh still blocks a ban if a previously cached permission was removed
+  ---
+  duration_ms: 1.640493
+  type: 'test'
+  ...
+# Subtest: a transport failure retains review and never blindly repeats the real SDK ban request
+ok 71 - a transport failure retains review and never blindly repeats the real SDK ban request
+  ---
+  duration_ms: 1.427906
+  type: 'test'
+  ...
+# Subtest: bot bans require a strict boolean policy and are configured independently from detection thresholds
+ok 72 - bot bans require a strict boolean policy and are configured independently from detection thresholds
+  ---
+  duration_ms: 2.638408
+  type: 'test'
+  ...
+# Subtest: defense changes authorize freshly checked owner and reject transferred or foreign guild authority
+ok 73 - defense changes authorize freshly checked owner and reject transferred or foreign guild authority
+  ---
+  duration_ms: 0.866283
+  type: 'test'
+  ...
+# Subtest: enabling attacking-bot bans requires Ban Members, while explicit roles-only mode remains available
+ok 74 - enabling attacking-bot bans requires Ban Members, while explicit roles-only mode remains available
+  ---
+  duration_ms: 0.764408
+  type: 'test'
+  ...
+# Subtest: confirmed attacking bot ban commits intent before REST and preserves message history
+ok 75 - confirmed attacking bot ban commits intent before REST and preserves message history
+  ---
+  duration_ms: 2.35511
+  type: 'test'
+  ...
+# Subtest: cohort, guild-wide, wrong-guild, observe or unidentified findings cannot authorize a ban
+ok 76 - cohort, guild-wide, wrong-guild, observe or unidentified findings cannot authorize a ban
+  ---
+  duration_ms: 0.421641
+  type: 'test'
+  ...
+# Subtest: current mode, ban setting, hold and incident identity are rechecked before planning
+ok 77 - current mode, ban setting, hold and incident identity are rechecked before planning
+  ---
+  duration_ms: 2.998361
+  type: 'test'
+  ...
+# Subtest: humans, owner, Sentinel, unbannable and higher-role members are never banned
+ok 78 - humans, owner, Sentinel, unbannable and higher-role members are never banned
+  ---
+  duration_ms: 2.582674
+  type: 'test'
+  ...
+# Subtest: nonbot attackers are not banned without explicit user-account opt-in
+ok 79 - nonbot attackers are not banned without explicit user-account opt-in
+  ---
+  duration_ms: 0.353183
+  type: 'test'
+  ...
+# Subtest: explicit user-account policy can ban a corroborated nonbot executor without claiming automation detection
+ok 80 - explicit user-account policy can ban a corroborated nonbot executor without claiming automation detection
+  ---
+  duration_ms: 0.441378
+  type: 'test'
+  ...
+# Subtest: user-account opt-in does not enable disabled bot bans or authorize unidentified account types
+ok 81 - user-account opt-in does not enable disabled bot bans or authorize unidentified account types
+  ---
+  duration_ms: 0.888152
+  type: 'test'
+  ...
+# Subtest: turning off user-account opt-in after planning prevents a stale account ban
+ok 82 - turning off user-account opt-in after planning prevents a stale account ban
+  ---
+  duration_ms: 0.798356
+  type: 'test'
+  ...
+# Subtest: fresh policy or membership drift after planning prevents a REST ban
+ok 83 - fresh policy or membership drift after planning prevents a REST ban
+  ---
+  duration_ms: 1.10512
+  type: 'test'
+  ...
+# Subtest: journal failures before running cannot make an unjournaled REST request
+ok 84 - journal failures before running cannot make an unjournaled REST request
+  ---
+  duration_ms: 0.804537
+  type: 'test'
+  ...
+# Subtest: ambiguous REST or confirmation failures remain review and are never retried
+ok 85 - ambiguous REST or confirmation failures remain review and are never retried
+  ---
+  duration_ms: 0.883883
+  type: 'test'
+  ...
+# Subtest: a lost applied acknowledgement never erases durable proof or repeats the ban
+ok 86 - a lost applied acknowledgement never erases durable proof or repeats the ban
+  ---
+  duration_ms: 0.342707
+  type: 'test'
+  ...
+# Subtest: running and review actions never auto-resume after a process restart
+ok 87 - running and review actions never auto-resume after a process restart
+  ---
+  duration_ms: 0.12655
+  type: 'test'
+  ...
+# Subtest: failed-ban replies and stored errors redact configured credentials
+ok 88 - failed-ban replies and stored errors redact configured credentials
+  ---
+  duration_ms: 0.369006
+  type: 'test'
+  ...
+# Subtest: expected own-bot ban audit requires exact target, reason, identity and a recent durable row
+ok 89 - expected own-bot ban audit requires exact target, reason, identity and a recent durable row
+  ---
+  duration_ms: 0.440614
+  type: 'test'
+  ...
+# Subtest: forged reason, executor, event identity, action or raw timestamp cannot exempt detection
+ok 90 - forged reason, executor, event identity, action or raw timestamp cannot exempt detection
+  ---
+  duration_ms: 0.333581
+  type: 'test'
+  ...
+# Subtest: wrong-guild, redirected, missing, stale, uncommitted or foreign incident rows cannot exempt detection
+ok 91 - wrong-guild, redirected, missing, stale, uncommitted or foreign incident rows cannot exempt detection
+  ---
+  duration_ms: 0.483019
+  type: 'test'
+  ...
+# Subtest: bot monitoring requires distinct metadata-only messages and never reads content
+ok 92 - bot monitoring requires distinct metadata-only messages and never reads content
+  ---
+  duration_ms: 3.992359
+  type: 'test'
+  ...
+# Subtest: separate consumed bursts can establish actor evidence but overlapping messages cannot
+ok 93 - separate consumed bursts can establish actor evidence but overlapping messages cannot
+  ---
+  duration_ms: 1.364799
+  type: 'test'
+  ...
+# Subtest: a minimum ten-message burst applies even to low configured human spam thresholds
+ok 94 - a minimum ten-message burst applies even to low configured human spam thresholds
+  ---
+  duration_ms: 0.391167
+  type: 'test'
+  ...
+# Subtest: fresh thresholds and enabled settings override cached candidates
+ok 95 - fresh thresholds and enabled settings override cached candidates
+  ---
+  duration_ms: 0.965661
+  type: 'test'
+  ...
+# Subtest: old samples outside the fresh window cannot authorize a spam signal
+ok 96 - old samples outside the fresh window cannot authorize a spam signal
+  ---
+  duration_ms: 0.516373
+  type: 'test'
+  ...
+# Subtest: fresh bot identity and exact membership are required before entering defense
+ok 97 - fresh bot identity and exact membership are required before entering defense
+  ---
+  duration_ms: 1.763815
+  type: 'test'
+  ...
+# Subtest: human, own-bot, webhook, system and incomplete member messages are ignored
+ok 98 - human, own-bot, webhook, system and incomplete member messages are ignored
+  ---
+  duration_ms: 0.234933
+  type: 'test'
+  ...
+# Subtest: stale or future messages and duplicate deliveries never inflate bursts
+ok 99 - stale or future messages and duplicate deliveries never inflate bursts
+  ---
+  duration_ms: 0.702879
+  type: 'test'
+  ...
+# Subtest: an uncertain defense response consumes its evidence and cannot be blindly repeated
+ok 100 - an uncertain defense response consumes its evidence and cannot be blindly repeated
+  ---
+  duration_ms: 0.868392
+  type: 'test'
+  ...
+# Subtest: concurrent messages cannot launch duplicate work using an in-flight cohort
+ok 101 - concurrent messages cannot launch duplicate work using an in-flight cohort
+  ---
+  duration_ms: 6.200248
+  type: 'test'
+  ...
+# Subtest: cohorts arriving during the first member lookup drain without another Gateway message
+ok 102 - cohorts arriving during the first member lookup drain without another Gateway message
+  ---
+  duration_ms: 1.855775
+  type: 'test'
+  ...
+# Subtest: draining is bounded and rechecks changed policy and member absence between cohorts
+ok 103 - draining is bounded and rechecks changed policy and member absence between cohorts
+  ---
+  duration_ms: 6.308188
+  type: 'test'
+  ...
+# Subtest: bot state and message deduplication are bounded and expire without per-member timers
+ok 104 - bot state and message deduplication are bounded and expire without per-member timers
+  ---
+  duration_ms: 0.378235
+  type: 'test'
+  ...
+# Subtest: disabled or malformed bot spam settings cannot emit enforcement evidence
+ok 105 - disabled or malformed bot spam settings cannot emit enforcement evidence
+  ---
+  duration_ms: 0.930195
+  type: 'test'
+  ...
+# Subtest: ordinary user accounts are ignored by this escalation path until owner policy opts in
+ok 106 - ordinary user accounts are ignored by this escalation path until owner policy opts in
+  ---
+  duration_ms: 0.936444
+  type: 'test'
+  ...
+# Subtest: opted-in user accounts produce behavior evidence from two separate cohorts without claiming automation
+ok 107 - opted-in user accounts produce behavior evidence from two separate cohorts without claiming automation
+  ---
+  duration_ms: 0.790367
+  type: 'test'
+  ...
+# Subtest: disabling user-account bans after the cached lookup blocks a ready cohort at the fresh check
+ok 108 - disabling user-account bans after the cached lookup blocks a ready cohort at the fresh check
+  ---
+  duration_ms: 0.380252
+  type: 'test'
+  ...
+# Subtest: the user policy candidate cache expires after five seconds and fails closed at capacity
+ok 109 - the user policy candidate cache expires after five seconds and fails closed at capacity
+  ---
+  duration_ms: 0.449314
+  type: 'test'
+  ...
+# Subtest: concurrent user messages share one pending candidate-policy lookup and failures remain closed
+ok 110 - concurrent user messages share one pending candidate-policy lookup and failures remain closed
+  ---
+  duration_ms: 2.522762
+  type: 'test'
+  ...
+# Subtest: explicit spam ban routes one configured distinct burst to the ban workflow for bots and ordinary accounts
+ok 111 - explicit spam ban routes one configured distinct burst to the ban workflow for bots and ordinary accounts
+  ---
+  duration_ms: 1.772248
+  type: 'test'
+  ...
+# Subtest: explicit spam-ban routing honors current settings, membership and human staff exemptions
+ok 112 - explicit spam-ban routing honors current settings, membership and human staff exemptions
+  ---
+  duration_ms: 1.21151
+  type: 'test'
+  ...
+# Subtest: fresh switch to explicit ban cannot also emit a defense signal
+ok 113 - fresh switch to explicit ban cannot also emit a defense signal
+  ---
+  duration_ms: 0.456475
+  type: 'test'
+  ...
+# Subtest: concurrent queued messages do not invoke a second ban workflow or anti-nuke escalation
+ok 114 - concurrent queued messages do not invoke a second ban workflow or anti-nuke escalation
+  ---
+  duration_ms: 4.202167
+  type: 'test'
+  ...
+# Subtest: uncertain or blocked spam bans retain their outcome without reusing a consumed burst
+ok 115 - uncertain or blocked spam bans retain their outcome without reusing a consumed burst
+  ---
+  duration_ms: 1.113569
+  type: 'test'
+  ...
+# Subtest: a spam-ban notification failure preserves the confirmed result and cannot retry the ban
+ok 116 - a spam-ban notification failure preserves the confirmed result and cannot retry the ban
+  ---
+  duration_ms: 0.532881
+  type: 'test'
+  ...
+# Subtest: a received bot membership survives cache-accessor eviction during the configuration await
+ok 117 - a received bot membership survives cache-accessor eviction during the configuration await
+  ---
+  duration_ms: 0.412974
+  type: 'test'
+  ...
+# Subtest: opted-in user membership survives cache eviction during a refreshed policy lookup
+ok 118 - opted-in user membership survives cache eviction during a refreshed policy lookup
+  ---
+  duration_ms: 0.359938
+  type: 'test'
+  ...
+# Subtest: the received membership timestamp cannot be rebound by a cache-object update during an await
+ok 119 - the received membership timestamp cannot be rebound by a cache-object update during an await
+  ---
+  duration_ms: 0.272001
+  type: 'test'
+  ...
+# Subtest: default explicit spam scoring requires two independently consumed bursts before a ban
+ok 120 - default explicit spam scoring requires two independently consumed bursts before a ban
+  ---
+  duration_ms: 0.55073
+  type: 'test'
+  ...
+# Subtest: spam scores decay and a faded burst cannot combine with an isolated later burst to ban
+ok 121 - spam scores decay and a faded burst cannot combine with an isolated later burst to ban
+  ---
+  duration_ms: 0.493757
+  type: 'test'
+  ...
+# Subtest: duplicate spam messages never accumulate another score cohort
+ok 122 - duplicate spam messages never accumulate another score cohort
+  ---
+  duration_ms: 0.559137
+  type: 'test'
+  ...
+# Subtest: score policy changes reset older heat and require fresh cohorts for the revised settings
+ok 123 - score policy changes reset older heat and require fresh cohorts for the revised settings
+  ---
+  duration_ms: 3.06594
+  type: 'test'
+  ...
+# Subtest: a rejoined membership cannot inherit the previous spam score
+ok 124 - a rejoined membership cannot inherit the previous spam score
+  ---
+  duration_ms: 0.333721
+  type: 'test'
+  ...
+# Subtest: concurrent messages drain scoring cohorts and call the ban workflow exactly once
+ok 125 - concurrent messages drain scoring cohorts and call the ban workflow exactly once
+  ---
+  duration_ms: 1.950556
+  type: 'test'
+  ...
+# Subtest: score journals must persist before the ban workflow may run
+ok 126 - score journals must persist before the ban workflow may run
+  ---
+  duration_ms: 0.57485
+  type: 'test'
+  ...
+# Subtest: malformed explicit score policy is disabled instead of allowing a one-burst ban
+ok 127 - malformed explicit score policy is disabled instead of allowing a one-burst ban
+  ---
+  duration_ms: 0.251071
+  type: 'test'
+  ...
+# Subtest: a full aged score history permits the next cohort to replace its oldest burst
+ok 128 - a full aged score history permits the next cohort to replace its oldest burst
+  ---
+  duration_ms: 85.909108
+  type: 'test'
+  ...
+# Subtest: scored bot bans queue only their exact cross-channel spam IDs after the ban and before alert delivery
+ok 129 - scored bot bans queue only their exact cross-channel spam IDs after the ban and before alert delivery
+  ---
+  duration_ms: 0.943869
+  type: 'test'
+  ...
+# Subtest: cleanup error and alert error cannot change a confirmed bot ban or repeat its request
+ok 130 - cleanup error and alert error cannot change a confirmed bot ban or repeat its request
+  ---
+  duration_ms: 0.940248
+  type: 'test'
+  ...
+# Subtest: blocked or uncertain ban responses can still clean the already-qualified spam evidence
+ok 131 - blocked or uncertain ban responses can still clean the already-qualified spam evidence
+  ---
+  duration_ms: 0.680412
+  type: 'test'
+  ...
+# Subtest: bot anti-nuke message signals also receive independent scored cleanup without requiring explicit spam-ban mode
+ok 132 - bot anti-nuke message signals also receive independent scored cleanup without requiring explicit spam-ban mode
+  ---
+  duration_ms: 1.215676
+  type: 'test'
+  ...
+# Subtest: cleanup respects its fresh disable flag and skips unbound channel IDs without weakening bot bans
+ok 133 - cleanup respects its fresh disable flag and skips unbound channel IDs without weakening bot bans
+  ---
+  duration_ms: 0.858589
+  type: 'test'
+  ...
+# Subtest: the captured bot channel ID survives a changing cache accessor during configuration lookup
+ok 134 - the captured bot channel ID survives a changing cache accessor during configuration lookup
+  ---
+  duration_ms: 0.346771
+  type: 'test'
+  ...
+# Subtest: a sustained concurrent bot wave resumes ready evidence after its bounded drain fills the buffer
+ok 135 - a sustained concurrent bot wave resumes ready evidence after its bounded drain fills the buffer
+  ---
+  duration_ms: 2.067354
+  type: 'test'
+  ...
+# Subtest: an explicit score can resume a full pending cohort without inventing another ban or message
+ok 136 - an explicit score can resume a full pending cohort without inventing another ban or message
+  ---
+  duration_ms: 54.462702
+  type: 'test'
+  ...
+# Subtest: expired samples in a full bot buffer cannot prevent a fresh rate cohort
+ok 137 - expired samples in a full bot buffer cannot prevent a fresh rate cohort
+  ---
+  duration_ms: 2.551923
+  type: 'test'
+  ...
+# Subtest: installed SDK requires a channel ID first and fetch options second
+ok 138 - installed SDK requires a channel ID first and fetch options second
+  ---
+  duration_ms: 2.247966
+  type: 'test'
+  ...
+# Subtest: security alert delivery uses the real SDK to bypass cached channels and verify current privacy
+ok 139 - security alert delivery uses the real SDK to bypass cached channels and verify current privacy
+  ---
+  duration_ms: 1.485132
+  type: 'test'
+  ...
+# Subtest: quarantine setup reads its configured channel through the real SDK before any setup mutation
+ok 140 - quarantine setup reads its configured channel through the real SDK before any setup mutation
+  ---
+  duration_ms: 0.961944
+  type: 'test'
+  ...
+# Subtest: recovery reference repair fetches the mapped channel through the installed SDK before its compare-and-swap
+ok 141 - recovery reference repair fetches the mapped channel through the installed SDK before its compare-and-swap
+  ---
+  duration_ms: 1.000455
+  type: 'test'
+  ...
+# Subtest: a current public destination remains blocked when the SDK bypasses a stale cache entry
+ok 142 - a current public destination remains blocked when the SDK bypasses a stale cache entry
+  ---
+  duration_ms: 2.22369
+  type: 'test'
+  ...
+# Subtest: localhost defaults bind loopback and preserve MYSQL names and testing flow
+ok 143 - localhost defaults bind loopback and preserve MYSQL names and testing flow
+  ---
+  duration_ms: 1.45507
+  type: 'test'
+  ...
+# Subtest: production binds loopback by default, with an explicit proxy/container bind available
+ok 144 - production binds loopback by default, with an explicit proxy/container bind available
+  ---
+  duration_ms: 3.765645
+  type: 'test'
+  ...
+# Subtest: HTTP and always-pass keys cannot be exposed with a wildcard or nonloopback bind
+ok 145 - HTTP and always-pass keys cannot be exposed with a wildcard or nonloopback bind
+  ---
+  duration_ms: 1.437116
+  type: 'test'
+  ...
+# Subtest: IPv6 localhost is supported without broadening the listener
+ok 146 - IPv6 localhost is supported without broadening the listener
+  ---
+  duration_ms: 0.197566
+  type: 'test'
+  ...
+# Subtest: credentialed or non-origin public URLs and invalid bind values are rejected
+ok 147 - credentialed or non-origin public URLs and invalid bind values are rejected
+  ---
+  duration_ms: 0.283619
+  type: 'test'
+  ...
+# Subtest: token scanning and SQL TLS flags reject misspellings instead of silently disabling
+ok 148 - token scanning and SQL TLS flags reject misspellings instead of silently disabling
+  ---
+  duration_ms: 0.193333
+  type: 'test'
+  ...
+# Subtest: production cannot use HTTP or Cloudflare testing keys
+ok 149 - production cannot use HTTP or Cloudflare testing keys
+  ---
+  duration_ms: 0.147522
+  type: 'test'
+  ...
+# Subtest: logger removes nested credentials and OAuth query values without invoking getters
+ok 150 - logger removes nested credentials and OAuth query values without invoking getters
+  ---
+  duration_ms: 2.425921
+  type: 'test'
+  ...
+# Subtest: text sanitizer preserves ordinary text and removes one-time URL credentials
+ok 151 - text sanitizer preserves ordinary text and removes one-time URL credentials
+  ---
+  duration_ms: 0.486854
+  type: 'test'
+  ...
+# Subtest: a confirmed journal transition to running precedes role removal
+ok 152 - a confirmed journal transition to running precedes role removal
+  ---
+  duration_ms: 4.559614
+  type: 'test'
+  ...
+# Subtest: running, review and already-applied actions are never retried after restart
+ok 153 - running, review and already-applied actions are never retried after restart
+  ---
+  duration_ms: 0.303357
+  type: 'test'
+  ...
+# Subtest: failed durable running transition prevents the Discord mutation
+ok 154 - failed durable running transition prevents the Discord mutation
+  ---
+  duration_ms: 2.664434
+  type: 'test'
+  ...
+# Subtest: an ambiguous Discord failure becomes review and is not automatically repeated
+ok 155 - an ambiguous Discord failure becomes review and is not automatically repeated
+  ---
+  duration_ms: 0.652131
+  type: 'test'
+  ...
+# Subtest: fresh hierarchy rejection, changed permissions and rejoin prevent planned removal
+ok 156 - fresh hierarchy rejection, changed permissions and rejoin prevent planned removal
+  ---
+  duration_ms: 1.759189
+  type: 'test'
+  ...
+# Subtest: a bounded role plan commits every snapshot before returning executable actions
+ok 157 - a bounded role plan commits every snapshot before returning executable actions
+  ---
+  duration_ms: 1.436409
+  type: 'test'
+  ...
+# Subtest: restore journals restoring before adding a saved role to the unchanged membership
+ok 158 - restore journals restoring before adding a saved role to the unchanged membership
+  ---
+  duration_ms: 0.761793
+  type: 'test'
+  ...
+# Subtest: active quarantine prevents privileged recovery until the owner releases it
+ok 159 - active quarantine prevents privileged recovery until the owner releases it
+  ---
+  duration_ms: 0.240706
+  type: 'test'
+  ...
+# Subtest: restore refuses open incidents, uncertain removals and modified member roles
+ok 160 - restore refuses open incidents, uncertain removals and modified member roles
+  ---
+  duration_ms: 0.757209
+  type: 'test'
+  ...
+# Subtest: restore allows a prior confirmed restoration from the same incident
+ok 161 - restore allows a prior confirmed restoration from the same incident
+  ---
+  duration_ms: 0.51126
+  type: 'test'
+  ...
+# Subtest: ambiguous restore failures are journaled for manual review
+ok 162 - ambiguous restore failures are journaled for manual review
+  ---
+  duration_ms: 0.316872
+  type: 'test'
+  ...
+# Subtest: audit normalization preserves authoritative executor and exact entry identity
+ok 163 - audit normalization preserves authoritative executor and exact entry identity
+  ---
+  duration_ms: 1.173231
+  type: 'test'
+  ...
+# Subtest: malformed executor, stale, future and unsupported audit events are ignored
+ok 164 - malformed executor, stale, future and unsupported audit events are ignored
+  ---
+  duration_ms: 0.375323
+  type: 'test'
+  ...
+# Subtest: own bot actions retain authoritative attribution and are explicitly marked for investigation
+ok 165 - own bot actions retain authoritative attribution and are explicitly marked for investigation
+  ---
+  duration_ms: 0.147371
+  type: 'test'
+  ...
+# Subtest: unknown executors remain anonymous guild evidence without guessing an actor
+ok 166 - unknown executors remain anonymous guild evidence without guessing an actor
+  ---
+  duration_ms: 0.217647
+  type: 'test'
+  ...
+# Subtest: channel and gate overwrite escalation needs actual changed bits and the configured gate role
+ok 167 - channel and gate overwrite escalation needs actual changed bits and the configured gate role
+  ---
+  duration_ms: 0.359544
+  type: 'test'
+  ...
+# Subtest: role updates count only newly added dangerous permission bits
+ok 168 - role updates count only newly added dangerous permission bits
+  ---
+  duration_ms: 0.807247
+  type: 'test'
+  ...
+# Subtest: member role updates inspect only known dangerous additions and record recipient
+ok 169 - member role updates inspect only known dangerous additions and record recipient
+  ---
+  duration_ms: 0.262118
+  type: 'test'
+  ...
+# Subtest: joins carry account age and stable membership identity, while rejoins differ
+ok 170 - joins carry account age and stable membership identity, while rejoins differ
+  ---
+  duration_ms: 0.284932
+  type: 'test'
+  ...
+# Subtest: containment plans snapshot only removable dangerous roles after fresh fetches
+ok 171 - containment plans snapshot only removable dangerous roles after fresh fetches
+  ---
+  duration_ms: 0.67449
+  type: 'test'
+  ...
+# Subtest: containment refuses owner, self, missing permissions and hierarchy conflicts
+ok 172 - containment refuses owner, self, missing permissions and hierarchy conflicts
+  ---
+  duration_ms: 0.387971
+  type: 'test'
+  ...
+# Subtest: unremovable dangerous privileges block containment instead of suggesting success
+ok 173 - unremovable dangerous privileges block containment instead of suggesting success
+  ---
+  duration_ms: 0.404437
+  type: 'test'
+  ...
+# Subtest: restore comparison accepts renames but rejects changed ID, privileges and malformed snapshots
+ok 174 - restore comparison accepts renames but rejects changed ID, privileges and malformed snapshots
+  ---
+  duration_ms: 0.318312
+  type: 'test'
+  ...
+# {"timestamp":"2026-11-18T01:40:21.589Z","guildId":"123456789012345678","incidentId":"11111111-1111-4111-8111-111111111111","error":"Unavailable","level":"error","event":"attacking_bot_ban_needs_review"}
+# {"timestamp":"2026-11-18T01:40:21.594Z","guildId":"123456789012345678","incidentId":"11111111-1111-4111-8111-111111111111","level":"error","event":"invalid_ban_recheck_context"}
+# {"timestamp":"2026-11-18T01:40:21.594Z","guildId":"123456789012345678","incidentId":"11111111-1111-4111-8111-111111111111","level":"error","event":"invalid_ban_recheck_context"}
+# Subtest: confirmed ban is attempted immediately after committed detection and skips unnecessary role changes
+ok 175 - confirmed ban is attempted immediately after committed detection and skips unnecessary role changes
+  ---
+  duration_ms: 1.974448
+  type: 'test'
+  ...
+# Subtest: blocked or uncertain bans retain conservative role containment and quarantine checks
+ok 176 - blocked or uncertain bans retain conservative role containment and quarantine checks
+  ---
+  duration_ms: 0.31105
+  type: 'test'
+  ...
+# Subtest: observe mode and anonymous guild findings never submit a ban
+ok 177 - observe mode and anonymous guild findings never submit a ban
+  ---
+  duration_ms: 0.187776
+  type: 'test'
+  ...
+# Subtest: a failed ban handler cannot prevent role containment and owner alerts
+ok 178 - a failed ban handler cannot prevent role containment and owner alerts
+  ---
+  duration_ms: 2.580422
+  type: 'test'
+  ...
+# Subtest: a fresh recheck only confirms the ban and never replays role or quarantine fallback
+ok 179 - a fresh recheck only confirms the ban and never replays role or quarantine fallback
+  ---
+  duration_ms: 0.79775
+  type: 'test'
+  ...
+# Subtest: blocked, disabled and uncertain rechecks record outcomes without repeated alerts or fallback actions
+ok 180 - blocked, disabled and uncertain rechecks record outcomes without repeated alerts or fallback actions
+  ---
+  duration_ms: 2.251579
+  type: 'test'
+  ...
+# Subtest: a recheck cannot be applied to a different triggering event or executor
+ok 181 - a recheck cannot be applied to a different triggering event or executor
+  ---
+  duration_ms: 1.131302
+  type: 'test'
+  ...
+# Subtest: only actual server owner may change protection or restore privileges
+ok 182 - only actual server owner may change protection or restore privileges
+  ---
+  duration_ms: 5.316972
+  type: 'test'
+  ...
+# Subtest: unprivileged users and direct messages do not reach defense storage
+ok 183 - unprivileged users and direct messages do not reach defense storage
+  ---
+  duration_ms: 0.481149
+  type: 'test'
+  ...
+# Subtest: unrelated interactions are left for their handlers
+ok 184 - unrelated interactions are left for their handlers
+  ---
+  duration_ms: 0.670133
+  type: 'test'
+  ...
+# Subtest: command registration requests explicit confirmation for enforcement and recovery
+ok 185 - command registration requests explicit confirmation for enforcement and recovery
+  ---
+  duration_ms: 0.844567
+  type: 'test'
+  ...
+# Subtest: urgent audit work jumps a same-guild join backlog without preempting active work
+ok 186 - urgent audit work jumps a same-guild join backlog without preempting active work
+  ---
+  duration_ms: 5.018513
+  type: 'test'
+  ...
+# Subtest: callbacks for the same guild remain serial through named-lock release
+ok 187 - callbacks for the same guild remain serial through named-lock release
+  ---
+  duration_ms: 1.098867
+  type: 'test'
+  ...
+# Subtest: cross-guild execution defaults to at most four active callbacks
+ok 188 - cross-guild execution defaults to at most four active callbacks
+  ---
+  duration_ms: 0.927216
+  type: 'test'
+  ...
+# Subtest: global scheduling prefers urgent eligible guilds after a slot is released
+ok 189 - global scheduling prefers urgent eligible guilds after a slot is released
+  ---
+  duration_ms: 0.602733
+  type: 'test'
+  ...
+# Subtest: rejected callbacks release locks and advance same-guild and cross-guild waiters
+ok 190 - rejected callbacks release locks and advance same-guild and cross-guild waiters
+  ---
+  duration_ms: 0.724006
+  type: 'test'
+  ...
+# Subtest: waiting queue cap rejects normal overflow and reserves additional capacity for urgent work
+ok 191 - waiting queue cap rejects normal overflow and reserves additional capacity for urgent work
+  ---
+  duration_ms: 0.715708
+  type: 'test'
+  ...
+# Subtest: a full waiting queue does not block work that can use an idle slot immediately
+ok 192 - a full waiting queue does not block work that can use an idle slot immediately
+  ---
+  duration_ms: 0.252868
+  type: 'test'
+  ...
+# Subtest: failed RELEASE_LOCK responses destroy the physical connection instead of pooling it
+ok 193 - failed RELEASE_LOCK responses destroy the physical connection instead of pooling it
+  ---
+  duration_ms: 0.519399
+  type: 'test'
+  ...
+# Subtest: failed acquisition rejects without running callbacks and frees scheduler slots
+ok 194 - failed acquisition rejects without running callbacks and frees scheduler slots
+  ---
+  duration_ms: 0.505805
+  type: 'test'
+  ...
+# Subtest: IDs, callbacks, priorities, and scheduler bounds are validated before acquiring connections
+ok 195 - IDs, callbacks, priorities, and scheduler bounds are validated before acquiring connections
+  ---
+  duration_ms: 0.705163
+  type: 'test'
+  ...
+# Subtest: defaults are observe-only and partial policy overrides normalize
+ok 196 - defaults are observe-only and partial policy overrides normalize
+  ---
+  duration_ms: 2.446515
+  type: 'test'
+  ...
+# Subtest: policy accepts exact numeric bounds and validates channel ID
+ok 197 - policy accepts exact numeric bounds and validates channel ID
+  ---
+  duration_ms: 0.266524
+  type: 'test'
+  ...
+# Subtest: malformed policies and unknown settings are rejected instead of coerced
+ok 198 - malformed policies and unknown settings are rejected instead of coerced
+  ---
+  duration_ms: 1.141296
+  type: 'test'
+  ...
+# Subtest: raid requires both a distinct-member burst and young account ratio
+ok 199 - raid requires both a distinct-member burst and young account ratio
+  ---
+  duration_ms: 0.923756
+  type: 'test'
+  ...
+# Subtest: raid ratio cutoff is inclusive and missing age does not count as young
+ok 200 - raid ratio cutoff is inclusive and missing age does not count as young
+  ---
+  duration_ms: 0.221306
+  type: 'test'
+  ...
+# Subtest: account age by itself and repeated joins by one member cannot trigger raid
+ok 201 - account age by itself and repeated joins by one member cannot trigger raid
+  ---
+  duration_ms: 0.247699
+  type: 'test'
+  ...
+# Subtest: actor nuke threshold is inclusive and requires two distinct audit entries
+ok 202 - actor nuke threshold is inclusive and requires two distinct audit entries
+  ---
+  duration_ms: 0.381772
+  type: 'test'
+  ...
+# Subtest: each destructive and privilege action has a deterministic weight
+ok 203 - each destructive and privilege action has a deterministic weight
+  ---
+  duration_ms: 1.3742
+  type: 'test'
+  ...
+# Subtest: current actor alone is eligible; delayed or missing attribution never guesses
+ok 204 - current actor alone is eligible; delayed or missing attribution never guesses
+  ---
+  duration_ms: 0.350407
+  type: 'test'
+  ...
+# Subtest: guild aggregate detects coordinated actors without naming one
+ok 205 - guild aggregate detects coordinated actors without naming one
+  ---
+  duration_ms: 0.322291
+  type: 'test'
+  ...
+# Subtest: guild aggregate needs three audit entries even with a lower score setting
+ok 206 - guild aggregate needs three audit entries even with a lower score setting
+  ---
+  duration_ms: 0.279114
+  type: 'test'
+  ...
+# Subtest: duplicate evidence IDs count once and current event is authoritative
+ok 207 - duplicate evidence IDs count once and current event is authoritative
+  ---
+  duration_ms: 0.224308
+  type: 'test'
+  ...
+# Subtest: rolling windows include the boundary but exclude stale, future, and cross-guild evidence
+ok 208 - rolling windows include the boundary but exclude stale, future, and cross-guild evidence
+  ---
+  duration_ms: 0.21834
+  type: 'test'
+  ...
+# Subtest: low-and-slow maintenance outside the window and joins cannot inflate nuke evidence
+ok 209 - low-and-slow maintenance outside the window and joins cannot inflate nuke evidence
+  ---
+  duration_ms: 0.301269
+  type: 'test'
+  ...
+# Subtest: malformed current events throw; malformed evidence is excluded
+ok 210 - malformed current events throw; malformed evidence is excluded
+  ---
+  duration_ms: 0.816527
+  type: 'test'
+  ...
+# Subtest: evaluation is deterministic, accepts unordered evidence, and does not mutate inputs
+ok 211 - evaluation is deterministic, accepts unordered evidence, and does not mutate inputs
+  ---
+  duration_ms: 0.377684
+  type: 'test'
+  ...
+# Subtest: delayed current audit entries include newer evidence received within the evaluation window
+ok 212 - delayed current audit entries include newer evidence received within the evaluation window
+  ---
+  duration_ms: 0.142086
+  type: 'test'
+  ...
+# Subtest: delayed stale or future current entries cannot trigger sanctions from recent evidence
+ok 213 - delayed stale or future current entries cannot trigger sanctions from recent evidence
+  ---
+  duration_ms: 0.164878
+  type: 'test'
+  ...
+# Subtest: receive-time evaluation excludes future evidence and preserves current actor attribution
+ok 214 - receive-time evaluation excludes future evidence and preserves current actor attribution
+  ---
+  duration_ms: 0.116188
+  type: 'test'
+  ...
+# Subtest: malformed explicit evaluation timestamps throw instead of being coerced
+ok 215 - malformed explicit evaluation timestamps throw instead of being coerced
+  ---
+  duration_ms: 0.303699
+  type: 'test'
+  ...
+# Subtest: fresh qualifying actor evidence claims ban-only work without changing the existing incident
+ok 216 - fresh qualifying actor evidence claims ban-only work without changing the existing incident
+  ---
+  duration_ms: 4.443277
+  type: 'test'
+  ...
+# Subtest: the current engine result controls claim score and reasons rather than caller-supplied descriptions
+ok 217 - the current engine result controls claim score and reasons rather than caller-supplied descriptions
+  ---
+  duration_ms: 0.889927
+  type: 'test'
+  ...
+# Subtest: cohort, observe, missing holds or disabled ban policies cannot request a recheck
+ok 218 - cohort, observe, missing holds or disabled ban policies cannot request a recheck
+  ---
+  duration_ms: 0.594357
+  type: 'test'
+  ...
+# Subtest: another guild, actor or scope cannot borrow an existing incident
+ok 219 - another guild, actor or scope cannot borrow an existing incident
+  ---
+  duration_ms: 1.498657
+  type: 'test'
+  ...
+# Subtest: stale, future or below-threshold current evidence cannot rearm an old incident
+ok 220 - stale, future or below-threshold current evidence cannot rearm an old incident
+  ---
+  duration_ms: 0.417008
+  type: 'test'
+  ...
+# Subtest: every existing ban journal status is a barrier, including planned and unknown states
+ok 221 - every existing ban journal status is a barrier, including planned and unknown states
+  ---
+  duration_ms: 0.690037
+  type: 'test'
+  ...
+# Subtest: five-second cooldown and rolling per-incident and per-guild budgets block extra work
+ok 222 - five-second cooldown and rolling per-incident and per-guild budgets block extra work
+  ---
+  duration_ms: 0.682077
+  type: 'test'
+  ...
+# Subtest: malformed budget responses fail closed rather than treating missing counts as zero
+ok 223 - malformed budget responses fail closed rather than treating missing counts as zero
+  ---
+  duration_ms: 0.800676
+  type: 'test'
+  ...
+# Subtest: cooldown and claim timestamps come from the database clock with millisecond precision
+ok 224 - cooldown and claim timestamps come from the database clock with millisecond precision
+  ---
+  duration_ms: 0.780006
+  type: 'test'
+  ...
+# Subtest: claim insertion failure propagates so recordSignal can roll back before any response work
+ok 225 - claim insertion failure propagates so recordSignal can roll back before any response work
+  ---
+  duration_ms: 0.932339
+  type: 'test'
+  ...
+# Subtest: an unconfirmed claim insertion cannot return response work
+ok 226 - an unconfirmed claim insertion cannot return response work
+  ---
+  duration_ms: 0.510373
+  type: 'test'
+  ...
+# Subtest: claim evidence is bounded, distinct, actor-only and confined to the current window
+ok 227 - claim evidence is bounded, distinct, actor-only and confined to the current window
+  ---
+  duration_ms: 1.384438
+  type: 'test'
+  ...
+# Subtest: input event and evidence budgets reject malformed records without database work
+ok 228 - input event and evidence budgets reject malformed records without database work
+  ---
+  duration_ms: 0.814912
+  type: 'test'
+  ...
+# Subtest: a hierarchy-refused successor rechecks only its independently qualifying post-ban window
+ok 229 - a hierarchy-refused successor rechecks only its independently qualifying post-ban window
+  ---
+  duration_ms: 0.78513
+  type: 'test'
+  ...
+# Subtest: a successor cannot borrow old evidence or use a newly delivered pre-ban trigger
+ok 230 - a successor cannot borrow old evidence or use a newly delivered pre-ban trigger
+  ---
+  duration_ms: 0.404968
+  type: 'test'
+  ...
+# Subtest: successor lineage metadata must match its exact scope and immutable prior ban
+ok 231 - successor lineage metadata must match its exact scope and immutable prior ban
+  ---
+  duration_ms: 0.653087
+  type: 'test'
+  ...
+# Subtest: ambiguous, mismatched or changed prior bans never authorize successor rechecks
+ok 232 - ambiguous, mismatched or changed prior bans never authorize successor rechecks
+  ---
+  duration_ms: 1.242152
+  type: 'test'
+  ...
+# Subtest: a successor with any own ban row stays blocked without rereading or touching its predecessor
+ok 233 - a successor with any own ban row stays blocked without rereading or touching its predecessor
+  ---
+  duration_ms: 0.618328
+  type: 'test'
+  ...
+# Subtest: a separately qualifying attack after an applied ban prepares an immutable successor
+ok 234 - a separately qualifying attack after an applied ban prepares an immutable successor
+  ---
+  duration_ms: 3.391802
+  type: 'test'
+  ...
+# Subtest: one post-ban deletion cannot borrow the previous attack score
+ok 235 - one post-ban deletion cannot borrow the previous attack score
+  ---
+  duration_ms: 0.390428
+  type: 'test'
+  ...
+# Subtest: an event exactly at the applied timestamp cannot begin or contribute to another attack
+ok 236 - an event exactly at the applied timestamp cannot begin or contribute to another attack
+  ---
+  duration_ms: 0.362557
+  type: 'test'
+  ...
+# Subtest: a newly received old audit event cannot trigger a successor even with newer qualifying evidence
+ok 237 - a newly received old audit event cannot trigger a successor even with newer qualifying evidence
+  ---
+  duration_ms: 0.230239
+  type: 'test'
+  ...
+# Subtest: only a matching confirmed applied ban permits a successor; ambiguous journals remain barriers
+ok 238 - only a matching confirmed applied ban permits a successor; ambiguous journals remain barriers
+  ---
+  duration_ms: 3.866837
+  type: 'test'
+  ...
+# Subtest: the prior incident and current policy must still identify the same enforced actor rule
+ok 239 - the prior incident and current policy must still identify the same enforced actor rule
+  ---
+  duration_ms: 0.916987
+  type: 'test'
+  ...
+# Subtest: a successor can follow another valid successor without reopening an earlier action
+ok 240 - a successor can follow another valid successor without reopening an earlier action
+  ---
+  duration_ms: 0.406823
+  type: 'test'
+  ...
+# Subtest: a new incident does not require the previous verification hold or ban flags to remain enabled
+ok 241 - a new incident does not require the previous verification hold or ban flags to remain enabled
+  ---
+  duration_ms: 0.543759
+  type: 'test'
+  ...
+# Subtest: current policy and independently recomputed evidence determine the new score
+ok 242 - current policy and independently recomputed evidence determine the new score
+  ---
+  duration_ms: 0.463742
+  type: 'test'
+  ...
+# Subtest: repeated IDs, old, future, unsupported and unrelated evidence never contribute to the successor
+ok 243 - repeated IDs, old, future, unsupported and unrelated evidence never contribute to the successor
+  ---
+  duration_ms: 0.803985
+  type: 'test'
+  ...
+# Subtest: the trigger is authoritative when evidence repeats its ID with conflicting timestamps or actors
+ok 244 - the trigger is authoritative when evidence repeats its ID with conflicting timestamps or actors
+  ---
+  duration_ms: 0.403705
+  type: 'test'
+  ...
+# Subtest: malformed or temporally impossible prior ban timestamps fail closed
+ok 245 - malformed or temporally impossible prior ban timestamps fail closed
+  ---
+  duration_ms: 1.682006
+  type: 'test'
+  ...
+# Subtest: malformed, stale, future or over-budget inputs cannot query or reuse a prior action
+ok 246 - malformed, stale, future or over-budget inputs cannot query or reuse a prior action
+  ---
+  duration_ms: 1.075897
+  type: 'test'
+  ...
+# Subtest: report IDs are bounded while the complete qualifying post-ban score remains reproducible
+ok 247 - report IDs are bounded while the complete qualifying post-ban score remains reproducible
+  ---
+  duration_ms: 1.954944
+  type: 'test'
+  ...
+# Subtest: database failures propagate so the caller can roll back its transaction
+ok 248 - database failures propagate so the caller can roll back its transaction
+  ---
+  duration_ms: 0.473
+  type: 'test'
+  ...
+# Subtest: a resolved latest applied predecessor still permits a new independent attack window
+ok 249 - a resolved latest applied predecessor still permits a new independent attack window
+  ---
+  duration_ms: 0.158173
+  type: 'test'
+  ...
+# Subtest: channel deletion uses a fresh permission read and forwards only the exact original audit entry
+ok 250 - channel deletion uses a fresh permission read and forwards only the exact original audit entry
+  ---
+  duration_ms: 3.435576
+  type: 'test'
+  ...
+# Subtest: role deletion fetches the exact RoleDelete action and cannot use a channel deletion
+ok 251 - role deletion fetches the exact RoleDelete action and cannot use a channel deletion
+  ---
+  duration_ms: 0.320339
+  type: 'test'
+  ...
+# Subtest: wrong targets, actions, stale times, missing immutable IDs and foreign metadata never attribute a deletion
+ok 252 - wrong targets, actions, stale times, missing immutable IDs and foreign metadata never attribute a deletion
+  ---
+  duration_ms: 9.420381
+  type: 'test'
+  ...
+# Subtest: a missing or inconsistent executor is never inferred from another audit entry or object
+ok 253 - a missing or inconsistent executor is never inferred from another audit entry or object
+  ---
+  duration_ms: 1.212181
+  type: 'test'
+  ...
+# Subtest: delayed audit propagation uses exactly three bounded attempts at zero, 750 and 2000 milliseconds
+ok 254 - delayed audit propagation uses exactly three bounded attempts at zero, 750 and 2000 milliseconds
+  ---
+  duration_ms: 0.847974
+  type: 'test'
+  ...
+# Subtest: exhausted lookup warns durably and alerts without generating an anonymous duplicate defense signal
+ok 255 - exhausted lookup warns durably and alerts without generating an anonymous duplicate defense signal
+  ---
+  duration_ms: 1.20479
+  type: 'test'
+  ...
+# Subtest: missing fresh ViewAuditLog permission stops lookup and explicitly records degraded readiness
+ok 256 - missing fresh ViewAuditLog permission stops lookup and explicitly records degraded readiness
+  ---
+  duration_ms: 0.496615
+  type: 'test'
+  ...
+# Subtest: fresh bot identity, guild membership and permissions are checked on every retry
+ok 257 - fresh bot identity, guild membership and permissions are checked on every retry
+  ---
+  duration_ms: 1.991401
+  type: 'test'
+  ...
+# Subtest: transient audit transport failures are bounded, warn once and may recover on a later exact result
+ok 258 - transient audit transport failures are bounded, warn once and may recover on a later exact result
+  ---
+  duration_ms: 2.663748
+  type: 'test'
+  ...
+# Subtest: failed permission requests and malformed audit responses remain bounded and never attribute an executor
+ok 259 - failed permission requests and malformed audit responses remain bounded and never attribute an executor
+  ---
+  duration_ms: 2.50732
+  type: 'test'
+  ...
+# Subtest: journal and alert failures are contained and visible without retrying an uncertain defense response
+ok 260 - journal and alert failures are contained and visible without retrying an uncertain defense response
+  ---
+  duration_ms: 1.311348
+  type: 'test'
+  ...
+# Subtest: duplicate deleted-object deliveries share pending and completed dedupe without replacing the audit ID
+ok 261 - duplicate deleted-object deliveries share pending and completed dedupe without replacing the audit ID
+  ---
+  duration_ms: 0.356487
+  type: 'test'
+  ...
+# Subtest: twenty rapid exact-target deletions coalesce into a single first audit poll
+ok 262 - twenty rapid exact-target deletions coalesce into a single first audit poll
+  ---
+  duration_ms: 0.839437
+  type: 'test'
+  ...
+# Subtest: an unavailable deletion wave shares three audit polls and one bounded retry timer
+ok 263 - an unavailable deletion wave shares three audit polls and one bounded retry timer
+  ---
+  duration_ms: 1.200321
+  type: 'test'
+  ...
+# Subtest: channel and role polls serialize within a guild while a global active limit bounds other guilds
+ok 264 - channel and role polls serialize within a guild while a global active limit bounds other guilds
+  ---
+  duration_ms: 1.6725
+  type: 'test'
+  ...
+# Subtest: pending, per-guild and retained-deletion capacities reject overflow and coalesce warnings
+ok 265 - pending, per-guild and retained-deletion capacities reject overflow and coalesce warnings
+  ---
+  duration_ms: 1.6861
+  type: 'test'
+  ...
+# Subtest: the retained-deletion cap also bounds completed objects and prunes after the retention window
+ok 266 - the retained-deletion cap also bounds completed objects and prunes after the retention window
+  ---
+  duration_ms: 0.536916
+  type: 'test'
+  ...
+# Subtest: stop cancels pending timers and prevents late in-flight lookups from dispatching defense
+ok 267 - stop cancels pending timers and prevents late in-flight lookups from dispatching defense
+  ---
+  duration_ms: 1.261001
+  type: 'test'
+  ...
+# Subtest: non-guild, malformed and foreign object inputs are ignored without work
+ok 268 - non-guild, malformed and foreign object inputs are ignored without work
+  ---
+  duration_ms: 0.342917
+  type: 'test'
+  ...
+# Subtest: at most the requested twenty-five audit entries are examined
+ok 269 - at most the requested twenty-five audit entries are examined
+  ---
+  duration_ms: 0.757017
+  type: 'test'
+  ...
+# Subtest: invalid queue bounds are rejected at construction
+ok 270 - invalid queue bounds are rejected at construction
+  ---
+  duration_ms: 1.152003
+  type: 'test'
+  ...
+# Subtest: rapid deletion, creation, bans and kicks meet the documented default actor thresholds
+ok 271 - rapid deletion, creation, bans and kicks meet the documented default actor thresholds
+  ---
+  duration_ms: 1.748843
+  type: 'test'
+  ...
+# Subtest: disjoint message-rate signals combine with other attributed nuke evidence
+ok 272 - disjoint message-rate signals combine with other attributed nuke evidence
+  ---
+  duration_ms: 0.263953
+  type: 'test'
+  ...
+# Subtest: gate creation requires a matching owner journal, exact target and a narrow journal clock
+ok 273 - gate creation requires a matching owner journal, exact target and a narrow journal clock
+  ---
+  duration_ms: 3.436612
+  type: 'test'
+  ...
+# Subtest: irrelevant actions and mismatched raw provenance never reach storage
+ok 274 - irrelevant actions and mismatched raw provenance never reach storage
+  ---
+  duration_ms: 0.755528
+  type: 'test'
+  ...
+# Subtest: a reason prefix, unknown setup actor or unrelated journal cannot suppress an own create
+ok 275 - a reason prefix, unknown setup actor or unrelated journal cannot suppress an own create
+  ---
+  duration_ms: 0.901144
+  type: 'test'
+  ...
+# Subtest: managed log channels and their category require both an exact saved ID and a recent owner setup journal
+ok 276 - managed log channels and their category require both an exact saved ID and a recent owner setup journal
+  ---
+  duration_ms: 1.261086
+  type: 'test'
+  ...
+# Subtest: quarantine information creation binds the exact setup UUID, phase, owner and channel
+ok 277 - quarantine information creation binds the exact setup UUID, phase, owner and channel
+  ---
+  duration_ms: 0.827507
+  type: 'test'
+  ...
+# Subtest: recovery creation needs an authenticated applied action and its exact confirmed new mapping
+ok 278 - recovery creation needs an authenticated applied action and its exact confirmed new mapping
+  ---
+  duration_ms: 1.617158
+  type: 'test'
+  ...
+# Subtest: missing recovery plans are ordinary evidence; database or authentication failures surface to retain detection
+ok 279 - missing recovery plans are ordinary evidence; database or authentication failures surface to retain detection
+  ---
+  duration_ms: 0.917471
+  type: 'test'
+  ...
+# Subtest: default recovery lookup authenticates encrypted contents rather than trusting plaintext applied fields
+ok 280 - default recovery lookup authenticates encrypted contents rather than trusting plaintext applied fields
+  ---
+  duration_ms: 3.582484
+  type: 'test'
+  ...
+# Subtest: automatic log setup exemptions bind the exact durable creation receipt, category, owner and target
+ok 281 - automatic log setup exemptions bind the exact durable creation receipt, category, owner and target
+  ---
+  duration_ms: 1.198772
+  type: 'test'
+  ...
+# Subtest: registry is shared by manual and runtime registration and contains no simulation commands
+ok 282 - registry is shared by manual and runtime registration and contains no simulation commands
+  ---
+  duration_ms: 3.259768
+  type: 'test'
+  ...
+# Subtest: a joined guild is registered using its discovered ID and the authenticated application
+ok 283 - a joined guild is registered using its discovered ID and the authenticated application
+  ---
+  duration_ms: 9.01556
+  type: 'test'
+  ...
+# Subtest: Discord metadata and omitted default values do not cause an unchanged registration overwrite
+ok 284 - Discord metadata and omitted default values do not cause an unchanged registration overwrite
+  ---
+  duration_ms: 1.267712
+  type: 'test'
+  ...
+# Subtest: changed descriptions, options and permission defaults are restored from the registry
+ok 285 - changed descriptions, options and permission defaults are restored from the registry
+  ---
+  duration_ms: 2.125442
+  type: 'test'
+  ...
+# Subtest: canonical comparison retains localizations and values while ignoring command and channel-type ordering
+ok 286 - canonical comparison retains localizations and values while ignoring command and channel-type ordering
+  ---
+  duration_ms: 0.579769
+  type: 'test'
+  ...
+# Subtest: wrong application IDs, numeric IDs and nonmember guilds never reach Discord REST
+ok 287 - wrong application IDs, numeric IDs and nonmember guilds never reach Discord REST
+  ---
+  duration_ms: 1.142676
+  type: 'test'
+  ...
+# Subtest: a valid authenticated application ID need not equal its bot user ID
+ok 288 - a valid authenticated application ID need not equal its bot user ID
+  ---
+  duration_ms: 0.577413
+  type: 'test'
+  ...
+# Subtest: queued initial guilds wait for ClientReady, then coalesce duplicate delivery
+ok 289 - queued initial guilds wait for ClientReady, then coalesce duplicate delivery
+  ---
+  duration_ms: 0.543261
+  type: 'test'
+  ...
+# Subtest: simultaneous duplicate guild events share one in-flight operation and snapshot command payloads
+ok 290 - simultaneous duplicate guild events share one in-flight operation and snapshot command payloads
+  ---
+  duration_ms: 0.836975
+  type: 'test'
+  ...
+# Subtest: guild removal while a GET is pending prevents a later overwrite or retry
+ok 291 - guild removal while a GET is pending prevents a later overwrite or retry
+  ---
+  duration_ms: 0.672868
+  type: 'test'
+  ...
+# Subtest: transient failures have bounded exponential retries and release all state at exhaustion
+ok 292 - transient failures have bounded exponential retries and release all state at exhaustion
+  ---
+  duration_ms: 6.815461
+  type: 'test'
+  ...
+# Subtest: transient recovery retries only the failed guild and subsequently registers once
+ok 293 - transient recovery retries only the failed guild and subsequently registers once
+  ---
+  duration_ms: 1.341434
+  type: 'test'
+  ...
+# Subtest: permanent REST failures do not retry and logs redact the connected bot token
+ok 294 - permanent REST failures do not retry and logs redact the connected bot token
+  ---
+  duration_ms: 1.828199
+  type: 'test'
+  ...
+# Subtest: bounded registration queue preserves concurrency and rejects overflow explicitly
+ok 295 - bounded registration queue preserves concurrency and rejects overflow explicitly
+  ---
+  duration_ms: 0.628839
+  type: 'test'
+  ...
+# Subtest: stop clears retries and queue state and forbids delayed work from being scheduled again
+ok 296 - stop clears retries and queue state and forbids delayed work from being scheduled again
+  ---
+  duration_ms: 1.45762
+  type: 'test'
+  ...
+# Subtest: registration payloads have bounded nesting and invalid configuration fails before REST
+ok 297 - registration payloads have bounded nesting and invalid configuration fails before REST
+  ---
+  duration_ms: 0.755766
+  type: 'test'
+  ...
+# Subtest: startup verifies token and application pairing without echoing the token
+ok 298 - startup verifies token and application pairing without echoing the token
+  ---
+  duration_ms: 1.929269
+  type: 'test'
+  ...
+# Subtest: logger redacts configured secret values inside nested errors
+ok 299 - logger redacts configured secret values inside nested errors
+  ---
+  duration_ms: 4.536734
+  type: 'test'
+  ...
+# Subtest: joins log without gate configuration and repeated Gateway delivery counts one membership
+ok 300 - joins log without gate configuration and repeated Gateway delivery counts one membership
+  ---
+  duration_ms: 1.299624
+  type: 'test'
+  ...
+# Subtest: antinuke is an allowable route and all-channel route receives antinuke notices
+ok 301 - antinuke is an allowable route and all-channel route receives antinuke notices
+  ---
+  duration_ms: 1.635331
+  type: 'test'
+  ...
+# Subtest: all requested categories have distinct private channel defaults and exact routes
+ok 302 - all requested categories have distinct private channel defaults and exact routes
+  ---
+  duration_ms: 5.987583
+  type: 'test'
+  ...
+# Subtest: repeated and concurrent setup reuse durable IDs instead of duplicate channel creation
+ok 303 - repeated and concurrent setup reuse durable IDs instead of duplicate channel creation
+  ---
+  duration_ms: 3.548749
+  type: 'test'
+  ...
+# Subtest: an uncertain create remains review and is never recreated or adopted by matching name
+ok 304 - an uncertain create remains review and is never recreated or adopted by matching name
+  ---
+  duration_ms: 2.767483
+  type: 'test'
+  ...
+# Subtest: database plan failure prevents all Discord channel creation
+ok 305 - database plan failure prevents all Discord channel creation
+  ---
+  duration_ms: 0.888961
+  type: 'test'
+  ...
+# Subtest: actual current owner and Manage Channels are required before any resource mutation
+ok 306 - actual current owner and Manage Channels are required before any resource mutation
+  ---
+  duration_ms: 1.469098
+  type: 'test'
+  ...
+# Subtest: changed managed privacy is reviewed without changing or routing that channel
+ok 307 - changed managed privacy is reviewed without changing or routing that channel
+  ---
+  duration_ms: 3.535196
+  type: 'test'
+  ...
+# Subtest: unrelated routes are preserved and route capacity is checked before creation
+ok 308 - unrelated routes are preserved and route capacity is checked before creation
+  ---
+  duration_ms: 1.946587
+  type: 'test'
+  ...
+# Subtest: detection receives anti-nuke events without duplicate all-channel deliveries
+ok 309 - detection receives anti-nuke events without duplicate all-channel deliveries
+  ---
+  duration_ms: 0.345566
+  type: 'test'
+  ...
+# Subtest: MariaDB migrations, existing-schema upgrade, durable holds and verification races
+    # Subtest: upgrade of an existing Phase 2 schema retains configuration and membership data
+    ok 1 - upgrade of an existing Phase 2 schema retains configuration and membership data
+      ---
+      duration_ms: 281.63782
+      type: 'test'
+      ...
+    # Subtest: uploaded Phase 3 history and category routes survive upgrade without trusting legacy exemptions
+    ok 2 - uploaded Phase 3 history and category routes survive upgrade without trusting legacy exemptions
+      ---
+      duration_ms: 376.088247
+      type: 'test'
+      ...
+    # Subtest: fresh migrations apply and are idempotent
+    ok 3 - fresh migrations apply and are idempotent
+      ---
+      duration_ms: 31.264204
+      type: 'test'
+      ...
+    # Subtest: manual SQL bundles use the selected database and can be followed by tracked migrations
+    ok 4 - manual SQL bundles use the selected database and can be followed by tracked migrations
+      ---
+      duration_ms: 560.368216
+      type: 'test'
+      ...
+    # Subtest: MariaDB JSON text is parsed before evaluating persisted policy and evidence
+    ok 5 - MariaDB JSON text is parsed before evaluating persisted policy and evidence
+      ---
+      duration_ms: 6.355947
+      type: 'test'
+      ...
+    # Subtest: observe creates evidence and incidents without a hold
+    ok 6 - observe creates evidence and incidents without a hold
+      ---
+      duration_ms: 17.036641
+      type: 'test'
+      ...
+    # Subtest: duplicates remain deduplicated after reconnection
+    ok 7 - duplicates remain deduplicated after reconnection
+      ---
+      duration_ms: 8.595387
+      type: 'test'
+      ...
+    # Subtest: observe incident cannot suppress a later enforced incident
+    ok 8 - observe incident cannot suppress a later enforced incident
+      ---
+      duration_ms: 10.981268
+      type: 'test'
+      ...
+    # Subtest: hold cannot release until enforcement incident is resolved
+    ok 9 - hold cannot release until enforcement incident is resolved
+      ---
+      duration_ms: 14.976785
+      type: 'test'
+      ...
+    # Subtest: committed removal plans and uncertain action states survive restart
+    ok 10 - committed removal plans and uncertain action states survive restart
+      ---
+      duration_ms: 12.688456
+      type: 'test'
+      ...
+    # Subtest: invalid and stale signals do not alter durable evidence
+    ok 11 - invalid and stale signals do not alter durable evidence
+      ---
+      duration_ms: 8.907896
+      type: 'test'
+      ...
+    # Subtest: incident budget saturation creates one durable hold and remains bounded
+    ok 12 - incident budget saturation creates one durable hold and remains bounded
+      ---
+      duration_ms: 44.900357
+      type: 'test'
+      ...
+    # Subtest: legacy unbound granting challenges can be reissued with current membership
+    ok 13 - legacy unbound granting challenges can be reissued with current membership
+      ---
+      duration_ms: 21.59969
+      type: 'test'
+      ...
+    # Subtest: bound granting challenge cannot be replaced within the same membership
+    ok 14 - bound granting challenge cannot be replaced within the same membership
+      ---
+      duration_ms: 7.070638
+      type: 'test'
+      ...
+    # Subtest: pending grant worker excludes held guilds and unbound old sessions
+    ok 15 - pending grant worker excludes held guilds and unbound old sessions
+      ---
+      duration_ms: 10.03662
+      type: 'test'
+      ...
+    # Subtest: concurrent OAuth attempts obey the per-ticket allowance of five
+    ok 16 - concurrent OAuth attempts obey the per-ticket allowance of five
+      ---
+      duration_ms: 65.755764
+      type: 'test'
+      ...
+    # Subtest: planned, active and degraded raid holds block grants but expired and observed states do not
+    ok 17 - planned, active and degraded raid holds block grants but expired and observed states do not
+      ---
+      duration_ms: 18.38721
+      type: 'test'
+      ...
+    # Subtest: guild lock serializes work, preserves hold visibility, and releases after failure
+    ok 18 - guild lock serializes work, preserves hold visibility, and releases after failure
+      ---
+      duration_ms: 8.885586
+      type: 'test'
+      ...
+    1..18
+ok 310 - MariaDB migrations, existing-schema upgrade, durable holds and verification races
+  ---
+  duration_ms: 1583.399404
+  type: 'test'
+  ...
+# Subtest: ordinary viewing, chat and voice permissions can be selected for verification
+ok 311 - ordinary viewing, chat and voice permissions can be selected for verification
+  ---
+  duration_ms: 0.895951
+  type: 'test'
+  ...
+# Subtest: privileged, unknown and invite permissions are never silently granted by verification
+ok 312 - privileged, unknown and invite permissions are never silently granted by verification
+  ---
+  duration_ms: 0.753534
+  type: 'test'
+  ...
+# Subtest: managed, default, foreign and uneditable roles are rejected
+ok 313 - managed, default, foreign and uneditable roles are rejected
+  ---
+  duration_ms: 0.267548
+  type: 'test'
+  ...
+# Subtest: Unverified remains empty and cannot share any configured gate/quarantine identity
+ok 314 - Unverified remains empty and cannot share any configured gate/quarantine identity
+  ---
+  duration_ms: 0.177559
+  type: 'test'
+  ...
+# Subtest: live quarantine-role checks do not depend on the feature enabled switch
+ok 315 - live quarantine-role checks do not depend on the feature enabled switch
+  ---
+  duration_ms: 0.267946
+  type: 'test'
+  ...
+# Subtest: ordinary channel allows and dangerous denies are permitted but unsafe allows are rejected
+ok 316 - ordinary channel allows and dangerous denies are permitted but unsafe allows are rejected
+  ---
+  duration_ms: 0.48659
+  type: 'test'
+  ...
+# Subtest: channel role audits fetch fresh state unless a captured collection is supplied
+ok 317 - channel role audits fetch fresh state unless a captured collection is supplied
+  ---
+  duration_ms: 0.502976
+  type: 'test'
+  ...
+# Subtest: migration splitting respects quoted semicolons and comments in uploaded SQL
+ok 318 - migration splitting respects quoted semicolons and comments in uploaded SQL
+  ---
+  duration_ms: 2.524545
+  type: 'test'
+  ...
+# Subtest: malformed migration scripts fail explicitly rather than applying partial literals
+ok 319 - malformed migration scripts fail explicitly rather than applying partial literals
+  ---
+  duration_ms: 0.699602
+  type: 'test'
+  ...
+# Subtest: spam-ban migration adds the response without rewriting the applied Phase 2 enum
+ok 320 - spam-ban migration adds the response without rewriting the applied Phase 2 enum
+  ---
+  duration_ms: 5.709252
+  type: 'test'
+  ...
+# Subtest: spam scoring adds independent conservative defaults without rewriting the existing response migration
+ok 321 - spam scoring adds independent conservative defaults without rewriting the existing response migration
+  ---
+  duration_ms: 2.410858
+  type: 'test'
+  ...
+# Subtest: spam cleanup adds an independent setting and uniquely journaled jobs without rewriting prior scoring
+ok 322 - spam cleanup adds an independent setting and uniquely journaled jobs without rewriting prior scoring
+  ---
+  duration_ms: 2.502441
+  type: 'test'
+  ...
+# Subtest: confirmed bans and unbans reach their own channels and the moderation category
+ok 323 - confirmed bans and unbans reach their own channels and the moderation category
+  ---
+  duration_ms: 5.466365
+  type: 'test'
+  ...
+# Subtest: kicks and timeout changes are moderation records rather than inferred detections
+ok 324 - kicks and timeout changes are moderation records rather than inferred detections
+  ---
+  duration_ms: 0.937528
+  type: 'test'
+  ...
+# Subtest: ordinary member edits and malformed or unchanged timeout fields do not create logs
+ok 325 - ordinary member edits and malformed or unchanged timeout fields do not create logs
+  ---
+  duration_ms: 0.545638
+  type: 'test'
+  ...
+# Subtest: missing executor remains explicitly unavailable and no cached unrelated account is substituted
+ok 326 - missing executor remains explicitly unavailable and no cached unrelated account is substituted
+  ---
+  duration_ms: 0.324699
+  type: 'test'
+  ...
+# Subtest: concurrent duplicate deliveries reserve once before either destination is awaited
+ok 327 - concurrent duplicate deliveries reserve once before either destination is awaited
+  ---
+  duration_ms: 0.662477
+  type: 'test'
+  ...
+# Subtest: event identity, guild provenance, target and executor conflicts are rejected
+ok 328 - event identity, guild provenance, target and executor conflicts are rejected
+  ---
+  duration_ms: 0.428171
+  type: 'test'
+  ...
+# Subtest: stale, future and spoofed timestamp events cannot enter the log dedupe or queue
+ok 329 - stale, future and spoofed timestamp events cannot enter the log dedupe or queue
+  ---
+  duration_ms: 0.347647
+  type: 'test'
+  ...
+# Subtest: a tolerated future audit remains deduplicated until it becomes stale
+ok 330 - a tolerated future audit remains deduplicated until it becomes stale
+  ---
+  duration_ms: 0.376621
+  type: 'test'
+  ...
+# Subtest: bounded dedupe capacity drops new work without evicting live proof or flooding warnings
+ok 331 - bounded dedupe capacity drops new work without evicting live proof or flooding warnings
+  ---
+  duration_ms: 0.840307
+  type: 'test'
+  ...
+# Subtest: destination failures are isolated and never reject an audit handler
+ok 332 - destination failures are isolated and never reject an audit handler
+  ---
+  duration_ms: 1.410128
+  type: 'test'
+  ...
+# Subtest: only metadata is emitted; reasons, display names, message content and secrets are never read
+ok 333 - only metadata is emitted; reasons, display names, message content and secrets are never read
+  ---
+  duration_ms: 0.290652
+  type: 'test'
+  ...
+# Subtest: errors are redacted and bounded even when notification enqueue fails
+ok 334 - errors are redacted and bounded even when notification enqueue fails
+  ---
+  duration_ms: 0.669802
+  type: 'test'
+  ...
+# Subtest: actual SDK audit entries with uncached executors and targets log their immutable IDs
+ok 335 - actual SDK audit entries with uncached executors and targets log their immutable IDs
+  ---
+  duration_ms: 13.260263
+  type: 'test'
+  ...
+# Subtest: shutdown clears state and rejects further work, and invalid bounds are rejected
+ok 336 - shutdown clears state and rejects further work, and invalid bounds are rejected
+  ---
+  duration_ms: 0.471824
+  type: 'test'
+  ...
+# Subtest: fresh lookup accepts the real owner despite an absent or stale cached owner
+ok 337 - fresh lookup accepts the real owner despite an absent or stale cached owner
+  ---
+  duration_ms: 1.190339
+  type: 'test'
+  ...
+# Subtest: a transferred owner is refused using current Discord identity with useful nonmention diagnostics
+ok 338 - a transferred owner is refused using current Discord identity with useful nonmention diagnostics
+  ---
+  duration_ms: 0.732611
+  type: 'test'
+  ...
+# Subtest: manager and Administrator authority never substitute for actual ownership
+ok 339 - manager and Administrator authority never substitute for actual ownership
+  ---
+  duration_ms: 0.701662
+  type: 'test'
+  ...
+# Subtest: only read-only manager access is allowed and the verified owner bypasses missing interaction permission bits
+ok 340 - only read-only manager access is allowed and the verified owner bypasses missing interaction permission bits
+  ---
+  duration_ms: 0.598451
+  type: 'test'
+  ...
+# Subtest: missing or mismatched interaction guilds stop before any ownership fetch
+ok 341 - missing or mismatched interaction guilds stop before any ownership fetch
+  ---
+  duration_ms: 0.465898
+  type: 'test'
+  ...
+# Subtest: a fresh lookup cannot authorize a foreign or malformed server identity
+ok 342 - a fresh lookup cannot authorize a foreign or malformed server identity
+  ---
+  duration_ms: 0.4884
+  type: 'test'
+  ...
+# Subtest: missing, numeric or unverified raw owner_id values fail closed
+ok 343 - missing, numeric or unverified raw owner_id values fail closed
+  ---
+  duration_ms: 0.522045
+  type: 'test'
+  ...
+# Subtest: nearby snowflake strings remain distinct and numeric caller IDs are never coerced
+ok 344 - nearby snowflake strings remain distinct and numeric caller IDs are never coerced
+  ---
+  duration_ms: 0.576514
+  type: 'test'
+  ...
+# Subtest: Discord lookup failure cannot fall back to cached owner and does not expose its raw error
+ok 345 - Discord lookup failure cannot fall back to cached owner and does not expose its raw error
+  ---
+  duration_ms: 0.367121
+  type: 'test'
+  ...
+# Subtest: authorization mode must be an explicit boolean and cannot be coerced by callers
+ok 346 - authorization mode must be an explicit boolean and cannot be coerced by callers
+  ---
+  duration_ms: 0.334502
+  type: 'test'
+  ...
+# Subtest: account age respects cutoff day
+ok 347 - account age respects cutoff day
+  ---
+  duration_ms: 0.812287
+  type: 'test'
+  ...
+# Subtest: attempt limit triggers lockout exactly at maximum
+ok 348 - attempt limit triggers lockout exactly at maximum
+  ---
+  duration_ms: 1.072257
+  type: 'test'
+  ...
+# Subtest: CAPTCHA reissue waits out cooldown
+ok 349 - CAPTCHA reissue waits out cooldown
+  ---
+  duration_ms: 0.144119
+  type: 'test'
+  ...
+# {"timestamp":"2026-11-18T01:40:27.897Z","guildId":"123456789012345678","userId":"423456789012345678","error":"Log delivery unavailable","level":"warn","event":"quarantine_log_failed"}
+# Subtest: setup creates private empty-role infrastructure and releases locks between channel protections
+ok 350 - setup creates private empty-role infrastructure and releases locks between channel protections
+  ---
+  duration_ms: 10.362487
+  type: 'test'
+  ...
+# Subtest: partial protection remains disabled and reruns using saved IDs without name adoption
+ok 351 - partial protection remains disabled and reruns using saved IDs without name adoption
+  ---
+  duration_ms: 9.272832
+  type: 'test'
+  ...
+# Subtest: uncertain setup creation is not blindly retried or adopted by role name
+ok 352 - uncertain setup creation is not blindly retried or adopted by role name
+  ---
+  duration_ms: 3.955099
+  type: 'test'
+  ...
+# Subtest: setup refuses owner mismatch, nonempty tag roles and @everyone Administrator
+ok 353 - setup refuses owner mismatch, nonempty tag roles and @everyone Administrator
+  ---
+  duration_ms: 1.136189
+  type: 'test'
+  ...
+# Subtest: containment journals before API, removes Verified and other removable roles, and confirms isolation
+ok 354 - containment journals before API, removes Verified and other removable roles, and confirms isolation
+  ---
+  duration_ms: 22.5652
+  type: 'test'
+  ...
+# Subtest: a fresh per-member overwrite or managed-role allow is reported as degraded containment
+ok 355 - a fresh per-member overwrite or managed-role allow is reported as degraded containment
+  ---
+  duration_ms: 4.422478
+  type: 'test'
+  ...
+# Subtest: dangerous managed privileges and hierarchy conflicts never claim active isolation
+ok 356 - dangerous managed privileges and hierarchy conflicts never claim active isolation
+  ---
+  duration_ms: 3.82856
+  type: 'test'
+  ...
+# Subtest: tag assignment drift removes an unsafe newly-added tag instead of granting powers
+ok 357 - tag assignment drift removes an unsafe newly-added tag instead of granting powers
+  ---
+  duration_ms: 1.984979
+  type: 'test'
+  ...
+# Subtest: dangerous quarantine ACL grants block assignment even when guild permissions are empty
+ok 358 - dangerous quarantine ACL grants block assignment even when guild permissions are empty
+  ---
+  duration_ms: 3.360236
+  type: 'test'
+  ...
+# Subtest: newly unsafe tag ACLs are removed after assignment even while guild permissions remain zero
+ok 359 - newly unsafe tag ACLs are removed after assignment even while guild permissions remain zero
+  ---
+  duration_ms: 2.797495
+  type: 'test'
+  ...
+# Subtest: failed role changes leave a persistent review case and do not restore privileges
+ok 360 - failed role changes leave a persistent review case and do not restore privileges
+  ---
+  duration_ms: 1.800993
+  type: 'test'
+  ...
+# Subtest: at most25 access removals are attempted per call and retained roles are explicitly reported
+ok 361 - at most25 access removals are attempted per call and retained roles are explicitly reported
+  ---
+  duration_ms: 4.784697
+  type: 'test'
+  ...
+# Subtest: active bypass reconciliation removes newly-granted access without expanding saved restoration authority
+ok 362 - active bypass reconciliation removes newly-granted access without expanding saved restoration authority
+  ---
+  duration_ms: 2.781663
+  type: 'test'
+  ...
+# Subtest: leave/rejoin reapplication retains original roles and membership binding for owner release
+ok 363 - leave/rejoin reapplication retains original roles and membership binding for owner release
+  ---
+  duration_ms: 2.409315
+  type: 'test'
+  ...
+# Subtest: default owner release adds Unverified before removing quarantine and restores no old roles
+ok 364 - default owner release adds Unverified before removing quarantine and restores no old roles
+  ---
+  duration_ms: 2.500764
+  type: 'test'
+  ...
+# Subtest: optional owner restoration is limited to unchanged ordinary roles with safe channel grants
+ok 365 - optional owner restoration is limited to unchanged ordinary roles with safe channel grants
+  ---
+  duration_ms: 2.648151
+  type: 'test'
+  ...
+# Subtest: failed release remains review, keeps isolation and does not claim success
+ok 366 - failed release remains review, keeps isolation and does not claim success
+  ---
+  duration_ms: 2.025784
+  type: 'test'
+  ...
+# Subtest: a successful ordinary grant with a lost database acknowledgement is compensated before returning review
+ok 367 - a successful ordinary grant with a lost database acknowledgement is compensated before returning review
+  ---
+  duration_ms: 4.020336
+  type: 'test'
+  ...
+# Subtest: a supplied connection avoids nested locks and only the owner can release
+ok 368 - a supplied connection avoids nested locks and only the owner can release
+  ---
+  duration_ms: 2.481697
+  type: 'test'
+  ...
+# Subtest: protection plans persist before a single-target overwrite and skip the information channel
+ok 369 - protection plans persist before a single-target overwrite and skip the information channel
+  ---
+  duration_ms: 1.105408
+  type: 'test'
+  ...
+# Subtest: quarantine state changes reach dedicated logs after persistence and delivery failures cannot undo them
+ok 370 - quarantine state changes reach dedicated logs after persistence and delivery failures cannot undo them
+  ---
+  duration_ms: 6.436942
+  type: 'test'
+  ...
+# Subtest: raid hold and audit commit before the first Discord mutation
+ok 371 - raid hold and audit commit before the first Discord mutation
+  ---
+  duration_ms: 5.857191
+  type: 'test'
+  ...
+# Subtest: database write or commit failure prevents invite mutation
+ok 372 - database write or commit failure prevents invite mutation
+  ---
+  duration_ms: 0.937452
+  type: 'test'
+  ...
+# Subtest: observe records evidence without API calls or verification holds
+ok 373 - observe records evidence without API calls or verification holds
+  ---
+  duration_ms: 0.242343
+  type: 'test'
+  ...
+# Subtest: API failures and missing permissions preserve the committed degraded local hold
+ok 374 - API failures and missing permissions preserve the committed degraded local hold
+  ---
+  duration_ms: 0.771976
+  type: 'test'
+  ...
+# Subtest: external invite pauses are preserved, and stopping never sends a remote clear
+ok 375 - external invite pauses are preserved, and stopping never sends a remote clear
+  ---
+  duration_ms: 1.050674
+  type: 'test'
+  ...
+# Subtest: owned pause metadata remains available after local stop and automatic expiry
+ok 376 - owned pause metadata remains available after local stop and automatic expiry
+  ---
+  duration_ms: 1.079106
+  type: 'test'
+  ...
+# Subtest: automatic response rereads enabled state, mode and cohort thresholds inside the shared lock
+ok 377 - automatic response rereads enabled state, mode and cohort thresholds inside the shared lock
+  ---
+  duration_ms: 0.443971
+  type: 'test'
+  ...
+# Subtest: supplied connection avoids recursive locking and active holds suppress repeated mutations
+ok 378 - supplied connection avoids recursive locking and active holds suppress repeated mutations
+  ---
+  duration_ms: 0.315032
+  type: 'test'
+  ...
+# Subtest: distinct monitor cannot be triggered by duplicate events or one member rejoining
+ok 379 - distinct monitor cannot be triggered by duplicate events or one member rejoining
+  ---
+  duration_ms: 0.916755
+  type: 'test'
+  ...
+# Subtest: cohort capacity is logged explicitly and never converted to an invented trigger count
+ok 380 - cohort capacity is logged explicitly and never converted to an invented trigger count
+  ---
+  duration_ms: 0.610405
+  type: 'test'
+  ...
+# Subtest: observe cooldown cannot suppress a newly selected enforcement mode
+ok 381 - observe cooldown cannot suppress a newly selected enforcement mode
+  ---
+  duration_ms: 0.371537
+  type: 'test'
+  ...
+# Subtest: rolling counter counts only ticks within window and resets old buckets
+ok 382 - rolling counter counts only ticks within window and resets old buckets
+  ---
+  duration_ms: 1.18193
+  type: 'test'
+  ...
+# Subtest: rolling counter memory capped under unique users
+ok 383 - rolling counter memory capped under unique users
+  ---
+  duration_ms: 0.249885
+  type: 'test'
+  ...
+# Subtest: raid requires both a distinct join burst and enough young accounts
+ok 384 - raid requires both a distinct join burst and enough young accounts
+  ---
+  duration_ms: 0.163648
+  type: 'test'
+  ...
+# Subtest: raid state expires and invite pause ownership is conservative
+ok 385 - raid state expires and invite pause ownership is conservative
+  ---
+  duration_ms: 0.444997
+  type: 'test'
+  ...
+# Subtest: spam threshold and staff exemptions
+ok 386 - spam threshold and staff exemptions
+  ---
+  duration_ms: 0.284287
+  type: 'test'
+  ...
+# Subtest: secret text is redacted even from nested error messages
+ok 387 - secret text is redacted even from nested error messages
+  ---
+  duration_ms: 1.561269
+  type: 'test'
+  ...
+# Subtest: cohort ignores duplicate deliveries and repeated joins by one member within a window
+ok 388 - cohort ignores duplicate deliveries and repeated joins by one member within a window
+  ---
+  duration_ms: 0.491769
+  type: 'test'
+  ...
+# Subtest: cohort resource limits are explicit and old identities are pruned
+ok 389 - cohort resource limits are explicit and old identities are pruned
+  ---
+  duration_ms: 0.413525
+  type: 'test'
+  ...
+# Subtest: unrelated interactions remain available for their own command handlers
+ok 390 - unrelated interactions remain available for their own command handlers
+  ---
+  duration_ms: 2.006948
+  type: 'test'
+  ...
+# Subtest: direct messages and managers cannot inspect or change owner-only recovery
+ok 391 - direct messages and managers cannot inspect or change owner-only recovery
+  ---
+  duration_ms: 1.766484
+  type: 'test'
+  ...
+# Subtest: an ownership transfer detected by the fresh guild lookup stops all recovery access
+ok 392 - an ownership transfer detected by the fresh guild lookup stops all recovery access
+  ---
+  duration_ms: 0.715545
+  type: 'test'
+  ...
+# Subtest: fresh actual ownership allows recovery despite a stale cached owner
+ok 393 - fresh actual ownership allows recovery despite a stale cached owner
+  ---
+  duration_ms: 1.958642
+  type: 'test'
+  ...
+# Subtest: confirmation false cannot enter mutation, download or locking paths
+ok 394 - confirmation false cannot enter mutation, download or locking paths
+  ---
+  duration_ms: 0.639478
+  type: 'test'
+  ...
+# Subtest: disabled recovery blocks snapshot, import, export, planning and execution before accessing data
+ok 395 - disabled recovery blocks snapshot, import, export, planning and execution before accessing data
+  ---
+  duration_ms: 0.977921
+  type: 'test'
+  ...
+# Subtest: status remains owner-only and accurately states that Phase 5 is excluded
+ok 396 - status remains owner-only and accurately states that Phase 5 is excluded
+  ---
+  duration_ms: 0.600013
+  type: 'test'
+  ...
+# Subtest: malformed recovery UUIDs stop before storage or restoration API access
+ok 397 - malformed recovery UUIDs stop before storage or restoration API access
+  ---
+  duration_ms: 2.132609
+  type: 'test'
+  ...
+# Subtest: recovery command failures redact configured credentials from private replies
+ok 398 - recovery command failures redact configured credentials from private replies
+  ---
+  duration_ms: 0.843026
+  type: 'test'
+  ...
+# Subtest: command registration exposes explicit risk approvals and bounded recovery operations
+ok 399 - command registration exposes explicit risk approvals and bounded recovery operations
+  ---
+  duration_ms: 1.15394
+  type: 'test'
+  ...
+# Subtest: snapshot download permits only Discord attachment CDN origins and safe HTTPS URLs
+ok 400 - snapshot download permits only Discord attachment CDN origins and safe HTTPS URLs
+  ---
+  duration_ms: 0.91934
+  type: 'test'
+  ...
+# Subtest: download uses redirect:error and never follows a CDN redirect to another origin
+ok 401 - download uses redirect:error and never follows a CDN redirect to another origin
+  ---
+  duration_ms: 1.295467
+  type: 'test'
+  ...
+# Subtest: streaming downloads are bounded even when attachment metadata and content length lie
+ok 402 - streaming downloads are bounded even when attachment metadata and content length lie
+  ---
+  duration_ms: 17.307242
+  type: 'test'
+  ...
+# Subtest: allowed regular and ephemeral CDN attachments download without exposing credentials to other hosts
+ok 403 - allowed regular and ephemeral CDN attachments download without exposing credentials to other hosts
+  ---
+  duration_ms: 0.411655
+  type: 'test'
+  ...
+# Subtest: recovery key configuration is opt-in and cannot silently enable without a valid keyring
+ok 404 - recovery key configuration is opt-in and cannot silently enable without a valid keyring
+  ---
+  duration_ms: 1.827236
+  type: 'test'
+  ...
+# Subtest: own role updates need exact approved permission and scalar changes plus recent running/applied state
+ok 405 - own role updates need exact approved permission and scalar changes plus recent running/applied state
+  ---
+  duration_ms: 3.119129
+  type: 'test'
+  ...
+# Subtest: a forged reason, nonself event, wrong IDs or mismatched raw provenance never suppresses detection
+ok 406 - a forged reason, nonself event, wrong IDs or mismatched raw provenance never suppresses detection
+  ---
+  duration_ms: 1.174027
+  type: 'test'
+  ...
+# Subtest: only one matching authenticated action description and active journal can corroborate a reason
+ok 407 - only one matching authenticated action description and active journal can corroborate a reason
+  ---
+  duration_ms: 1.054598
+  type: 'test'
+  ...
+# Subtest: timestamp proof accepts the exact thirty-second boundary and rejects stale or malformed updates
+ok 408 - timestamp proof accepts the exact thirty-second boundary and rejects stale or malformed updates
+  ---
+  duration_ms: 3.727506
+  type: 'test'
+  ...
+# Subtest: missing permission proof, different new bits, unknown fields and duplicate changes are not exempt
+ok 409 - missing permission proof, different new bits, unknown fields and duplicate changes are not exempt
+  ---
+  duration_ms: 1.158493
+  type: 'test'
+  ...
+# Subtest: overwrite creation binds the remapped role to its confirmed created action and exact bit change
+ok 410 - overwrite creation binds the remapped role to its confirmed created action and exact bit change
+  ---
+  duration_ms: 2.470704
+  type: 'test'
+  ...
+# Subtest: gate deny removal and deletion require actual old/new proof rather than the reason alone
+ok 411 - gate deny removal and deletion require actual old/new proof rather than the reason alone
+  ---
+  duration_ms: 0.621076
+  type: 'test'
+  ...
+# Subtest: partial permission diffs, missing changed fields and unrelated overwrite changes are never exempt
+ok 412 - partial permission diffs, missing changed fields and unrelated overwrite changes are never exempt
+  ---
+  duration_ms: 1.0615
+  type: 'test'
+  ...
+# Subtest: member overwrite edits need separate member-specific approval
+ok 413 - member overwrite edits need separate member-specific approval
+  ---
+  duration_ms: 0.283714
+  type: 'test'
+  ...
+# Subtest: missing plans are ordinary uncorroborated evidence while database and crypto errors are surfaced
+ok 414 - missing plans are ordinary uncorroborated evidence while database and crypto errors are surfaced
+  ---
+  duration_ms: 0.807106
+  type: 'test'
+  ...
+# Subtest: default lookup authenticates the encrypted plan and rejects changed ciphertext
+ok 415 - default lookup authenticates the encrypted plan and rejects changed ciphertext
+  ---
+  duration_ms: 4.649366
+  type: 'test'
+  ...
+# Subtest: recovery encrypts canonical JSON with fresh nonces and authenticates round trips
+ok 416 - recovery encrypts canonical JSON with fresh nonces and authenticates round trips
+  ---
+  duration_ms: 5.817193
+  type: 'test'
+  ...
+# Subtest: database tampering with metadata, ciphertext, hash, nonce or authentication tag fails closed
+ok 417 - database tampering with metadata, ciphertext, hash, nonce or authentication tag fails closed
+  ---
+  duration_ms: 2.174355
+  type: 'test'
+  ...
+# Subtest: recovery ciphertext cannot be moved between guilds, object IDs, or purposes
+ok 418 - recovery ciphertext cannot be moved between guilds, object IDs, or purposes
+  ---
+  duration_ms: 2.107188
+  type: 'test'
+  ...
+# Subtest: key rotation keeps earlier backups readable while new backups use the new active key
+ok 419 - key rotation keeps earlier backups readable while new backups use the new active key
+  ---
+  duration_ms: 0.944838
+  type: 'test'
+  ...
+# Subtest: recovery key loading rejects malformed, weak-length, oversized or ambiguous key configuration
+ok 420 - recovery key loading rejects malformed, weak-length, oversized or ambiguous key configuration
+  ---
+  duration_ms: 0.79655
+  type: 'test'
+  ...
+# Subtest: secret key files are bounded regular files with owner-only permissions and are not followed through symlinks
+ok 421 - secret key files are bounded regular files with owner-only permissions and are not followed through symlinks
+  ---
+  duration_ms: 3.237461
+  type: 'test'
+  ...
+# Subtest: oversized plaintext, malformed base64, unsupported context and getters cannot escape generic errors
+ok 422 - oversized plaintext, malformed base64, unsupported context and getters cannot escape generic errors
+  ---
+  duration_ms: 31.599272
+  type: 'test'
+  ...
+# Subtest: an authenticated compression bomb is rejected before unbounded plaintext expansion
+ok 423 - an authenticated compression bomb is rejected before unbounded plaintext expansion
+  ---
+  duration_ms: 41.681339
+  type: 'test'
+  ...
+# Subtest: recovery commits its hold and running action before a role mutation and persists the new ID
+ok 424 - recovery commits its hold and running action before a role mutation and persists the new ID
+  ---
+  duration_ms: 10.445297
+  type: 'test'
+  ...
+# Subtest: failed durable running transition prevents any Discord write
+ok 425 - failed durable running transition prevents any Discord write
+  ---
+  duration_ms: 1.278751
+  type: 'test'
+  ...
+# Subtest: expired plans, a different owner and cross-guild records cannot mutate Discord
+ok 426 - expired plans, a different owner and cross-guild records cannot mutate Discord
+  ---
+  duration_ms: 1.516842
+  type: 'test'
+  ...
+# Subtest: live managed, hierarchy and default-role protections are rechecked
+ok 427 - live managed, hierarchy and default-role protections are rechecked
+  ---
+  duration_ms: 5.907148
+  type: 'test'
+  ...
+# Subtest: external configuration drift is a conflict, not a silent overwrite
+ok 428 - external configuration drift is a conflict, not a silent overwrite
+  ---
+  duration_ms: 0.918535
+  type: 'test'
+  ...
+# Subtest: current membership policy blocks a privileged Verified restore even with risk approval
+ok 429 - current membership policy blocks a privileged Verified restore even with risk approval
+  ---
+  duration_ms: 1.436244
+  type: 'test'
+  ...
+# Subtest: new quarantine restrictions after planning prevent a channel write
+ok 430 - new quarantine restrictions after planning prevent a channel write
+  ---
+  duration_ms: 1.916798
+  type: 'test'
+  ...
+# Subtest: live quarantine role escalation blocks channel restoration before any write
+ok 431 - live quarantine role escalation blocks channel restoration before any write
+  ---
+  duration_ms: 0.629496
+  type: 'test'
+  ...
+# Subtest: dangerous grants and removal of personal denies need their explicit reviewed flags
+ok 432 - dangerous grants and removal of personal denies need their explicit reviewed flags
+  ---
+  duration_ms: 1.446245
+  type: 'test'
+  ...
+# Subtest: recreated role/category mappings resolve parents and every privacy overwrite
+ok 433 - recreated role/category mappings resolve parents and every privacy overwrite
+  ---
+  duration_ms: 11.670346
+  type: 'test'
+  ...
+# Subtest: unresolved or removed dependencies block channel creation
+ok 434 - unresolved or removed dependencies block channel creation
+  ---
+  duration_ms: 0.746931
+  type: 'test'
+  ...
+# Subtest: mapped overwrite identities are resorted before comparing Discord results
+ok 435 - mapped overwrite identities are resorted before comparing Discord results
+  ---
+  duration_ms: 0.441719
+  type: 'test'
+  ...
+# Subtest: fresh @everyone Administrator blocks channel recovery even if its plan was safe
+ok 436 - fresh @everyone Administrator blocks channel recovery even if its plan was safe
+  ---
+  duration_ms: 0.387479
+  type: 'test'
+  ...
+# Subtest: ambiguous Discord or completion failures become review and are never blindly repeated
+ok 437 - ambiguous Discord or completion failures become review and are never blindly repeated
+  ---
+  duration_ms: 0.948715
+  type: 'test'
+  ...
+# Subtest: calls left running after restart are marked review without repeating an API write
+ok 438 - calls left running after restart are marked review without repeating an API write
+  ---
+  duration_ms: 0.214303
+  type: 'test'
+  ...
+# Subtest: small batches allow urgent work between actions and preserve skipped/blocked outcomes
+ok 439 - small batches allow urgent work between actions and preserve skipped/blocked outcomes
+  ---
+  duration_ms: 0.966546
+  type: 'test'
+  ...
+# Subtest: guild safety downgrade and channel reference mapping are enforced again at execution
+ok 440 - guild safety downgrade and channel reference mapping are enforced again at execution
+  ---
+  duration_ms: 0.657872
+  type: 'test'
+  ...
+# Subtest: SDK payloads preserve existing forum tag IDs and do not set hierarchy positions
+ok 441 - SDK payloads preserve existing forum tag IDs and do not set hierarchy positions
+  ---
+  duration_ms: 0.412768
+  type: 'test'
+  ...
+# Subtest: guild restore payload uses the installed SDK channel resolvers and numeric system flags
+ok 442 - guild restore payload uses the installed SDK channel resolvers and numeric system flags
+  ---
+  duration_ms: 0.607024
+  type: 'test'
+  ...
+# Subtest: owner reconciliation needs exact target configuration plus matching bot audit evidence
+ok 443 - owner reconciliation needs exact target configuration plus matching bot audit evidence
+  ---
+  duration_ms: 1.197978
+  type: 'test'
+  ...
+# Subtest: copied recovery reasons from another executor or an old request never corroborate an action
+ok 444 - copied recovery reasons from another executor or an old request never corroborate an action
+  ---
+  duration_ms: 1.016251
+  type: 'test'
+  ...
+# Subtest: a snapshot predating the gate gains current isolation overwrites and durable role dependencies
+ok 445 - a snapshot predating the gate gains current isolation overwrites and durable role dependencies
+  ---
+  duration_ms: 12.762452
+  type: 'test'
+  ...
+# Subtest: the overlay preserves existing denies, clears conflicting allows, and keeps dependencies unique
+ok 446 - the overlay preserves existing denies, clears conflicting allows, and keeps dependencies unique
+  ---
+  duration_ms: 0.591489
+  type: 'test'
+  ...
+# Subtest: only the configured verification channel is exempt and quarantine-info requires its dedicated setup
+ok 447 - only the configured verification channel is exempt and quarantine-info requires its dedicated setup
+  ---
+  duration_ms: 0.525245
+  type: 'test'
+  ...
+# Subtest: disabled layers do not invent restrictions and existing blocked actions stay blocked
+ok 448 - disabled layers do not invent restrictions and existing blocked actions stay blocked
+  ---
+  duration_ms: 0.35967
+  type: 'test'
+  ...
+# Subtest: an unavailable current restriction role blocks channel recovery instead of dropping isolation
+ok 449 - an unavailable current restriction role blocks channel recovery instead of dropping isolation
+  ---
+  duration_ms: 0.348744
+  type: 'test'
+  ...
+# Subtest: an unresolved isolation role requires an actually planned role creation dependency
+ok 450 - an unresolved isolation role requires an actually planned role creation dependency
+  ---
+  duration_ms: 0.498855
+  type: 'test'
+  ...
+# Subtest: privileged approval cannot grant any guild permissions to the isolation roles
+ok 451 - privileged approval cannot grant any guild permissions to the isolation roles
+  ---
+  duration_ms: 0.451444
+  type: 'test'
+  ...
+# Subtest: the Verified reward can retain ordinary access but cannot become a privileged or unknown role
+ok 452 - the Verified reward can retain ordinary access but cannot become a privileged or unknown role
+  ---
+  duration_ms: 0.277866
+  type: 'test'
+  ...
+# Subtest: privileged channel grants to any membership-control role stay blocked despite explicit privilege approval
+ok 453 - privileged channel grants to any membership-control role stay blocked despite explicit privilege approval
+  ---
+  duration_ms: 0.52313
+  type: 'test'
+  ...
+# Subtest: runtime validation resolves recreated role IDs and accepts the reviewed deny masks
+ok 454 - runtime validation resolves recreated role IDs and accepts the reviewed deny masks
+  ---
+  duration_ms: 1.623993
+  type: 'test'
+  ...
+# Subtest: runtime verification exemption follows authenticated mappings while quarantine-info remains blocked
+ok 455 - runtime verification exemption follows authenticated mappings while quarantine-info remains blocked
+  ---
+  duration_ms: 0.691979
+  type: 'test'
+  ...
+# Subtest: runtime critical role and channel protection follows remapped IDs after configuration repair
+ok 456 - runtime critical role and channel protection follows remapped IDs after configuration repair
+  ---
+  duration_ms: 0.331349
+  type: 'test'
+  ...
+# Subtest: a changed role selection, newly enabled layer, or moved exception invalidates the reviewed channel state
+ok 457 - a changed role selection, newly enabled layer, or moved exception invalidates the reviewed channel state
+  ---
+  duration_ms: 0.537441
+  type: 'test'
+  ...
+# Subtest: a member overwrite cannot substitute for the required role deny and conflicting allows are rejected
+ok 458 - a member overwrite cannot substitute for the required role deny and conflicting allows are rejected
+  ---
+  duration_ms: 0.292435
+  type: 'test'
+  ...
+# Subtest: runtime critical-role validation does not depend on recovery privilege approval
+ok 459 - runtime critical-role validation does not depend on recovery privilege approval
+  ---
+  duration_ms: 0.228327
+  type: 'test'
+  ...
+# Subtest: fresh critical-role permissions are checked even when the restored object is a channel
+ok 460 - fresh critical-role permissions are checked even when the restored object is a channel
+  ---
+  duration_ms: 0.744927
+  type: 'test'
+  ...
+# Subtest: missing and recreated restriction roles are validated by their current mapped identities
+ok 461 - missing and recreated restriction roles are validated by their current mapped identities
+  ---
+  duration_ms: 0.680864
+  type: 'test'
+  ...
+# Subtest: an enabled membership layer without a configured restriction role fails closed
+ok 462 - an enabled membership layer without a configured restriction role fails closed
+  ---
+  duration_ms: 1.910522
+  type: 'test'
+  ...
+# Subtest: settings reads are explicitly scoped to one guild and missing configuration remains absent
+ok 463 - settings reads are explicitly scoped to one guild and missing configuration remains absent
+  ---
+  duration_ms: 0.32794
+  type: 'test'
+  ...
+# Subtest: key generation creates private files without printing material, refuses overwrite, and rotation preserves backups
+ok 464 - key generation creates private files without printing material, refuses overwrite, and rotation preserves backups
+  ---
+  duration_ms: 198.397979
+  type: 'test'
+  ...
+# Subtest: MariaDB Phase 4 encrypted persistence, mapping recovery, hold isolation and timelines
+    # Subtest: snapshot configuration is authenticated and encrypted at rest, with scoped metadata
+    ok 1 - snapshot configuration is authenticated and encrypted at rest, with scoped metadata
+      ---
+      duration_ms: 28.798755
+      type: 'test'
+      ...
+    # Subtest: export and import preserve guild binding while rotating to the current key
+    ok 2 - export and import preserve guild binding while rotating to the current key
+      ---
+      duration_ms: 16.222187
+      type: 'test'
+      ...
+    # Subtest: unreferenced deletion is guild-scoped and does not delete another server snapshot
+    ok 3 - unreferenced deletion is guild-scoped and does not delete another server snapshot
+      ---
+      duration_ms: 7.953067
+      type: 'test'
+      ...
+    # Subtest: plans, actions, existing mappings and safety references are committed together
+    ok 4 - plans, actions, existing mappings and safety references are committed together
+      ---
+      duration_ms: 28.886466
+      type: 'test'
+      ...
+    # Subtest: a malformed action rolls back the whole new plan instead of persisting a partial journal
+    ok 5 - a malformed action rolls back the whole new plan instead of persisting a partial journal
+      ---
+      duration_ms: 6.895442
+      type: 'test'
+      ...
+    # Subtest: starting execution commits the independent recovery hold and persistent defense hold
+    ok 6 - starting execution commits the independent recovery hold and persistent defense hold
+      ---
+      duration_ms: 12.989698
+      type: 'test'
+      ...
+    # Subtest: running calls survive reconnect and mapping failures roll back their applied transition
+    ok 7 - running calls survive reconnect and mapping failures roll back their applied transition
+      ---
+      duration_ms: 24.924511
+      type: 'test'
+      ...
+    # Subtest: confirmed action and old-to-new mapping commit atomically and persist across reconnect
+    ok 8 - confirmed action and old-to-new mapping commit atomically and persist across reconnect
+      ---
+      duration_ms: 29.842431
+      type: 'test'
+      ...
+    # Subtest: database tampering cannot forge authenticated snapshot metadata, receipts, mappings or reference reports
+    ok 9 - database tampering cannot forge authenticated snapshot metadata, receipts, mappings or reference reports
+      ---
+      duration_ms: 31.442751
+      type: 'test'
+      ...
+    # Subtest: completion and cancellation do not silently release the persistent defense hold
+    ok 10 - completion and cancellation do not silently release the persistent defense hold
+      ---
+      duration_ms: 32.475882
+      type: 'test'
+      ...
+    # Subtest: timeline unions recovery and security history with prepared limits, guild isolation and redaction
+    ok 11 - timeline unions recovery and security history with prepared limits, guild isolation and redaction
+      ---
+      duration_ms: 9.645051
+      type: 'test'
+      ...
+    # Subtest: pending grants respect persistent quarantine and recovery state independently of global flags
+    ok 12 - pending grants respect persistent quarantine and recovery state independently of global flags
+      ---
+      duration_ms: 48.391333
+      type: 'test'
+      ...
+    # Subtest: snapshot and plan quotas reject new encrypted work before exceeding bounded guild state
+    ok 13 - snapshot and plan quotas reject new encrypted work before exceeding bounded guild state
+      ---
+      duration_ms: 20.217442
+      type: 'test'
+      ...
+    1..13
+ok 465 - MariaDB Phase 4 encrypted persistence, mapping recovery, hold isolation and timelines
+  ---
+  duration_ms: 392.699469
+  type: 'test'
+  ...
+# Subtest: missing-object planning orders roles before categories and children and preserves explicit dependencies
+ok 466 - missing-object planning orders roles before categories and children and preserves explicit dependencies
+  ---
+  duration_ms: 14.403192
+  type: 'test'
+  ...
+# Subtest: missing mode preserves existing drift and never adopts another object by name
+ok 467 - missing mode preserves existing drift and never adopts another object by name
+  ---
+  duration_ms: 2.178079
+  type: 'test'
+  ...
+# Subtest: selective rollback changes only the explicit objects and requires a bounded ID selection
+ok 468 - selective rollback changes only the explicit objects and requires a bounded ID selection
+  ---
+  duration_ms: 5.280406
+  type: 'test'
+  ...
+# Subtest: restoring a new dangerous role blocks both the grant and dependent channels unless explicitly approved
+ok 469 - restoring a new dangerous role blocks both the grant and dependent channels unless explicitly approved
+  ---
+  duration_ms: 1.043392
+  type: 'test'
+  ...
+# Subtest: dangerous permission comparison permits removing privileges and unchanged privileges during a label rollback
+ok 470 - dangerous permission comparison permits removing privileges and unchanged privileges during a label rollback
+  ---
+  duration_ms: 0.93006
+  type: 'test'
+  ...
+# Subtest: managed and everyone roles are only mapped, and missing managed dependencies are reported
+ok 471 - managed and everyone roles are only mapped, and missing managed dependencies are reported
+  ---
+  duration_ms: 0.821943
+  type: 'test'
+  ...
+# Subtest: a missing unselected parent blocks a selected child instead of creating outside the selection
+ok 472 - a missing unselected parent blocks a selected child instead of creating outside the selection
+  ---
+  duration_ms: 0.430095
+  type: 'test'
+  ...
+# Subtest: current everyone Administrator blocks channel mutations even when privileged restoration was approved
+ok 473 - current everyone Administrator blocks channel mutations even when privileged restoration was approved
+  ---
+  duration_ms: 1.184291
+  type: 'test'
+  ...
+# Subtest: member-specific overwrites require explicit approval and personal denies cannot disappear silently
+ok 474 - member-specific overwrites require explicit approval and personal denies cannot disappear silently
+  ---
+  duration_ms: 0.989318
+  type: 'test'
+  ...
+# Subtest: risky channel allows and dangerous-deny removal require privileged approval
+ok 475 - risky channel allows and dangerous-deny removal require privileged approval
+  ---
+  duration_ms: 1.507521
+  type: 'test'
+  ...
+# Subtest: guild rollback requires explicit selection and safety downgrades require their own approval
+ok 476 - guild rollback requires explicit selection and safety downgrades require their own approval
+  ---
+  duration_ms: 1.103542
+  type: 'test'
+  ...
+# Subtest: guild channel references are explicit dependencies and changed channel types are blocked
+ok 477 - guild channel references are explicit dependencies and changed channel types are blocked
+  ---
+  duration_ms: 1.016357
+  type: 'test'
+  ...
+# Subtest: canonical fingerprints exclude volatile positions and forum tag IDs but preserve access fields
+ok 478 - canonical fingerprints exclude volatile positions and forum tag IDs but preserve access fields
+  ---
+  duration_ms: 0.958693
+  type: 'test'
+  ...
+# Subtest: forum plans preserve configuration and report tag-ID and post-reconstruction limits
+ok 479 - forum plans preserve configuration and report tag-ID and post-reconstruction limits
+  ---
+  duration_ms: 0.809408
+  type: 'test'
+  ...
+# Subtest: planning rejects foreign, malformed, duplicate or unresolved snapshot metadata and invalid clocks
+ok 480 - planning rejects foreign, malformed, duplicate or unresolved snapshot metadata and invalid clocks
+  ---
+  duration_ms: 1.81311
+  type: 'test'
+  ...
+# Subtest: plan generation does not mutate inputs and only random action IDs differ across replay
+ok 481 - plan generation does not mutate inputs and only random action IDs differ across replay
+  ---
+  duration_ms: 1.194176
+  type: 'test'
+  ...
+# Subtest: reference repair remaps only reviewed IDs and preserves policy fields without assigning member roles
+ok 482 - reference repair remaps only reviewed IDs and preserves policy fields without assigning member roles
+  ---
+  duration_ms: 3.853343
+  type: 'test'
+  ...
+# Subtest: changed owner references, removed routes and edited managed-log mappings remain untouched
+ok 483 - changed owner references, removed routes and edited managed-log mappings remain untouched
+  ---
+  duration_ms: 0.787424
+  type: 'test'
+  ...
+# Subtest: compare-and-swap predicates preserve changes arriving after preflight and do not replace unrelated policy fields
+ok 484 - compare-and-swap predicates preserve changes arriving after preflight and do not replace unrelated policy fields
+  ---
+  duration_ms: 1.754243
+  type: 'test'
+  ...
+# Subtest: gate-role references are not repaired when either restored role is privileged or unmanageable
+ok 485 - gate-role references are not repaired when either restored role is privileged or unmanageable
+  ---
+  duration_ms: 1.925975
+  type: 'test'
+  ...
+# Subtest: public or unusable alert targets remain unresolved without dropping their prior references
+ok 486 - public or unusable alert targets remain unresolved without dropping their prior references
+  ---
+  duration_ms: 0.895629
+  type: 'test'
+  ...
+# Subtest: unselected and non-created mappings cannot alter bot configuration
+ok 487 - unselected and non-created mappings cannot alter bot configuration
+  ---
+  duration_ms: 0.641798
+  type: 'test'
+  ...
+# Subtest: owner freshness, incomplete plans and existing reports stop repair before writes
+ok 488 - owner freshness, incomplete plans and existing reports stop repair before writes
+  ---
+  duration_ms: 0.727509
+  type: 'test'
+  ...
+# Subtest: reference-report persistence failure rolls back the transaction and cannot claim completion
+ok 489 - reference-report persistence failure rolls back the transaction and cannot claim completion
+  ---
+  duration_ms: 0.624224
+  type: 'test'
+  ...
+# Subtest: recovery reports account for every planned object with its durable result and mappings
+ok 490 - recovery reports account for every planned object with its durable result and mappings
+  ---
+  duration_ms: 0.459149
+  type: 'test'
+  ...
+# Subtest: snapshot validation normalizes stable fields without mutating captured data
+ok 491 - snapshot validation normalizes stable fields without mutating captured data
+  ---
+  duration_ms: 11.621241
+  type: 'test'
+  ...
+# Subtest: stable canonical JSON rejects accessors, cycles, unsafe prototypes and non-JSON values
+ok 492 - stable canonical JSON rejects accessors, cycles, unsafe prototypes and non-JSON values
+  ---
+  duration_ms: 0.55921
+  type: 'test'
+  ...
+# Subtest: duplicate IDs, missing role references and parent dependencies fail closed
+ok 493 - duplicate IDs, missing role references and parent dependencies fail closed
+  ---
+  duration_ms: 3.023498
+  type: 'test'
+  ...
+# Subtest: snapshot bounds reject excessive objects, oversized text and out-of-range permissions
+ok 494 - snapshot bounds reject excessive objects, oversized text and out-of-range permissions
+  ---
+  duration_ms: 6.339803
+  type: 'test'
+  ...
+# Subtest: forum metadata preserves tags and reaction references with explicit unsupported-asset warnings
+ok 495 - forum metadata preserves tags and reaction references with explicit unsupported-asset warnings
+  ---
+  duration_ms: 0.621541
+  type: 'test'
+  ...
+# Subtest: capture performs fresh metadata reads and excludes threads, messages, members and credentials
+ok 496 - capture performs fresh metadata reads and excludes threads, messages, members and credentials
+  ---
+  duration_ms: 1.010801
+  type: 'test'
+  ...
+# Subtest: capture rejects mixed-guild records and identity mismatches
+ok 497 - capture rejects mixed-guild records and identity mismatches
+  ---
+  duration_ms: 0.319527
+  type: 'test'
+  ...
+# Subtest: snapshot identity, actor, key and capture time are authenticated while summary is derived
+ok 498 - snapshot identity, actor, key and capture time are authenticated while summary is derived
+  ---
+  duration_ms: 24.008376
+  type: 'test'
+  ...
+# Subtest: plan metadata is authenticated against encrypted snapshot IDs, authority and review window
+ok 499 - plan metadata is authenticated against encrypted snapshot IDs, authority and review window
+  ---
+  duration_ms: 5.566708
+  type: 'test'
+  ...
+# Subtest: action identities, ordinals, kinds and original blocked decisions cannot be replaced
+ok 500 - action identities, ordinals, kinds and original blocked decisions cannot be replaced
+  ---
+  duration_ms: 20.364122
+  type: 'test'
+  ...
+# Subtest: plaintext applied status and redirected unresolved or existing mappings have no authority
+ok 501 - plaintext applied status and redirected unresolved or existing mappings have no authority
+  ---
+  duration_ms: 18.412899
+  type: 'test'
+  ...
+# Subtest: authenticated applied outcomes bind exact targets, mapped IDs, fingerprint and journal clocks
+ok 502 - authenticated applied outcomes bind exact targets, mapped IDs, fingerprint and journal clocks
+  ---
+  duration_ms: 10.3955
+  type: 'test'
+  ...
+# Subtest: copying another action or plan receipt cannot authorize a mapped target
+ok 503 - copying another action or plan receipt cannot authorize a mapped target
+  ---
+  duration_ms: 8.173242
+  type: 'test'
+  ...
+# Subtest: commit requires keys and the reviewed mapping/fingerprint before writing a result
+ok 504 - commit requires keys and the reviewed mapping/fingerprint before writing a result
+  ---
+  duration_ms: 3.669054
+  type: 'test'
+  ...
+# Subtest: mapping persistence failure rolls back the authenticated applied result atomically
+ok 505 - mapping persistence failure rolls back the authenticated applied result atomically
+  ---
+  duration_ms: 4.238598
+  type: 'test'
+  ...
+# Subtest: a later error cannot erase an applied receipt after an uncertain commit acknowledgement
+ok 506 - a later error cannot erase an applied receipt after an uncertain commit acknowledgement
+  ---
+  duration_ms: 4.763979
+  type: 'test'
+  ...
+# Subtest: reference repair reports are encrypted, authenticated and bound to completed result state
+ok 507 - reference repair reports are encrypted, authenticated and bound to completed result state
+  ---
+  duration_ms: 11.113606
+  type: 'test'
+  ...
+# Subtest: hygiene scans root documentation, SQL exports and sample environment files
+ok 508 - hygiene scans root documentation, SQL exports and sample environment files
+  ---
+  duration_ms: 22.510832
+  type: 'test'
+  ...
+# Subtest: hygiene skips actual environments, dependencies, archives, own script and symlinks
+ok 509 - hygiene skips actual environments, dependencies, archives, own script and symlinks
+  ---
+  duration_ms: 7.850112
+  type: 'test'
+  ...
+# Subtest: official Turnstile test credentials are public fixture values, not source leaks
+ok 510 - official Turnstile test credentials are public fixture values, not source leaks
+  ---
+  duration_ms: 3.776546
+  type: 'test'
+  ...
+# Subtest: missing environment ignore patterns and weak configured credentials fail the scan
+ok 511 - missing environment ignore patterns and weak configured credentials fail the scan
+  ---
+  duration_ms: 4.785552
+  type: 'test'
+  ...
+# Subtest: file and byte budgets explicitly report incomplete scanning
+ok 512 - file and byte budgets explicitly report incomplete scanning
+  ---
+  duration_ms: 10.31407
+  type: 'test'
+  ...
+# Subtest: security accepts the fresh actual owner despite stale cache and missing manager flags
+ok 513 - security accepts the fresh actual owner despite stale cache and missing manager flags
+  ---
+  duration_ms: 2.188582
+  type: 'test'
+  ...
+# Subtest: cached owner or administrator cannot override a different fresh actual owner
+ok 514 - cached owner or administrator cannot override a different fresh actual owner
+  ---
+  duration_ms: 1.319439
+  type: 'test'
+  ...
+# Subtest: ownership transfer while queued stops security changes before database work
+ok 515 - ownership transfer while queued stops security changes before database work
+  ---
+  duration_ms: 0.601944
+  type: 'test'
+  ...
+# Subtest: whoami shows fresh Discord owner and invoker IDs privately without locks or writes
+ok 516 - whoami shows fresh Discord owner and invoker IDs privately without locks or writes
+  ---
+  duration_ms: 1.034063
+  type: 'test'
+  ...
+# Subtest: failed owner lookup cannot fall back to cached authority or leak raw errors
+ok 517 - failed owner lookup cannot fall back to cached authority or leak raw errors
+  ---
+  duration_ms: 0.51176
+  type: 'test'
+  ...
+# Subtest: whoami fits the Discord subcommand limit and is present for automatic registration
+ok 518 - whoami fits the Discord subcommand limit and is present for automatic registration
+  ---
+  duration_ms: 1.068759
+  type: 'test'
+  ...
+# Subtest: own destructive actions count as attributed evidence but cannot authorize self containment
+ok 519 - own destructive actions count as attributed evidence but cannot authorize self containment
+  ---
+  duration_ms: 1.795971
+  type: 'test'
+  ...
+# Subtest: only exact recent owner-restore journal rows exempt own privileged role additions
+ok 520 - only exact recent owner-restore journal rows exempt own privileged role additions
+  ---
+  duration_ms: 1.559951
+  type: 'test'
+  ...
+# Subtest: journal timestamp matching includes only the exact thirty-second window
+ok 521 - journal timestamp matching includes only the exact thirty-second window
+  ---
+  duration_ms: 0.453428
+  type: 'test'
+  ...
+# Subtest: forged reasons and absent or mismatched journal evidence never exempt own actions
+ok 522 - forged reasons and absent or mismatched journal evidence never exempt own actions
+  ---
+  duration_ms: 0.701259
+  type: 'test'
+  ...
+# Subtest: every raw added role needs corroboration and mixed role modifications are not exempt
+ok 523 - every raw added role needs corroboration and mixed role modifications are not exempt
+  ---
+  duration_ms: 0.668933
+  type: 'test'
+  ...
+# Subtest: self role-definition edits, destructive actions and other executors cannot use restore exemptions
+ok 524 - self role-definition edits, destructive actions and other executors cannot use restore exemptions
+  ---
+  duration_ms: 0.383903
+  type: 'test'
+  ...
+# Subtest: self restore corroboration runs inside the urgent guild lock and expected calls are suppressed
+ok 525 - self restore corroboration runs inside the urgent guild lock and expected calls are suppressed
+  ---
+  duration_ms: 0.769767
+  type: 'test'
+  ...
+# Subtest: a copied restore reason without a matching journal still enters own-bot detection
+ok 526 - a copied restore reason without a matching journal still enters own-bot detection
+  ---
+  duration_ms: 0.88094
+  type: 'test'
+  ...
+# Subtest: own-bot incident notifications require out-of-band token reset in observe and enforce modes
+ok 527 - own-bot incident notifications require out-of-band token reset in observe and enforce modes
+  ---
+  duration_ms: 0.745294
+  type: 'test'
+  ...
+# Subtest: MariaDB and SDK explicit spam bans preserve owner policy, durable intent and restart barriers
+    # Subtest: an Administrator bot is banned at the configured threshold while defense is observe and attacker bans are off
+    ok 1 - an Administrator bot is banned at the configured threshold while defense is observe and attacker bans are off
+      ---
+      duration_ms: 73.587761
+      type: 'test'
+      ...
+    # Subtest: the explicit spam-ban setting also authorizes ordinary nonstaff users without ban_users
+    ok 2 - the explicit spam-ban setting also authorizes ordinary nonstaff users without ban_users
+      ---
+      duration_ms: 47.19851
+      type: 'test'
+      ...
+    # Subtest: default spam score needs two distinct rate bursts before the SDK submits a confirmed ban
+    ok 3 - default spam score needs two distinct rate bursts before the SDK submits a confirmed ban
+      ---
+      duration_ms: 65.417641
+      type: 'test'
+      ...
+    # Subtest: expired spam score cannot combine with a later burst to authorize a ban
+    ok 4 - expired spam score cannot combine with a later burst to authorize a ban
+      ---
+      duration_ms: 54.751115
+      type: 'test'
+      ...
+    # Subtest: human Administrator staff remains exempt and cannot create a ban incident
+    ok 5 - human Administrator staff remains exempt and cannot create a ban incident
+      ---
+      duration_ms: 16.263893
+      type: 'test'
+      ...
+    # Subtest: an unknown SDK outcome remains a durable barrier across a new monitor, new cohort and new DB pool
+    ok 6 - an unknown SDK outcome remains a durable barrier across a new monitor, new cohort and new DB pool
+      ---
+      duration_ms: 44.815427
+      type: 'test'
+      ...
+    # Subtest: a real policy revocation after plan commit prevents the installed SDK from submitting a ban
+    ok 7 - a real policy revocation after plan commit prevents the installed SDK from submitting a ban
+      ---
+      duration_ms: 40.844701
+      type: 'test'
+      ...
+    # Subtest: a preflight refusal after incident commit does not suppress a new cohort after permissions and cooldown are corrected
+    ok 8 - a preflight refusal after incident commit does not suppress a new cohort after permissions and cooldown are corrected
+      ---
+      duration_ms: 57.812797
+      type: 'test'
+      ...
+    # Subtest: missing Ban Members is recorded durably even before a spam incident or action can be created
+    ok 9 - missing Ban Members is recorded durably even before a spam incident or action can be created
+      ---
+      duration_ms: 16.826844
+      type: 'test'
+      ...
+    1..9
+ok 528 - MariaDB and SDK explicit spam bans preserve owner policy, durable intent and restart barriers
+  ---
+  duration_ms: 460.292655
+  type: 'test'
+  ...
+# Subtest: explicit spam ban authorizes ordinary nonstaff users without defense enforce or ban_users
+ok 529 - explicit spam ban authorizes ordinary nonstaff users without defense enforce or ban_users
+  ---
+  duration_ms: 15.378869
+  type: 'test'
+  ...
+# Subtest: explicit spam ban includes official bots even when their role permissions look like staff
+ok 530 - explicit spam ban includes official bots even when their role permissions look like staff
+  ---
+  duration_ms: 3.558464
+  type: 'test'
+  ...
+# Subtest: disabled gate, spam monitor or nonban action never creates an incident or ban
+ok 531 - disabled gate, spam monitor or nonban action never creates an incident or ban
+  ---
+  duration_ms: 2.896212
+  type: 'test'
+  ...
+# Subtest: fresh threshold and window changes invalidate older selected cohorts
+ok 532 - fresh threshold and window changes invalidate older selected cohorts
+  ---
+  duration_ms: 1.513587
+  type: 'test'
+  ...
+# Subtest: evidence rejects inflated counts, repeated IDs, missing trigger, malformed IDs and getters
+ok 533 - evidence rejects inflated counts, repeated IDs, missing trigger, malformed IDs and getters
+  ---
+  duration_ms: 1.371501
+  type: 'test'
+  ...
+# Subtest: message timestamps must fall in the current policy window and current membership
+ok 534 - message timestamps must fall in the current policy window and current membership
+  ---
+  duration_ms: 1.263823
+  type: 'test'
+  ...
+# Subtest: same-membership humans with staff permissions remain exempt
+ok 535 - same-membership humans with staff permissions remain exempt
+  ---
+  duration_ms: 0.861843
+  type: 'test'
+  ...
+# Subtest: owner, Sentinel, changed membership, missing permission and hierarchy block a ban
+ok 536 - owner, Sentinel, changed membership, missing permission and hierarchy block a ban
+  ---
+  duration_ms: 2.246961
+  type: 'test'
+  ...
+# Subtest: policy revocation, staff change or membership change after durable planning prevents the REST ban
+ok 537 - policy revocation, staff change or membership change after durable planning prevents the REST ban
+  ---
+  duration_ms: 3.452583
+  type: 'test'
+  ...
+# Subtest: failed evidence, incident, plan and running journals prevent unjournaled bans
+ok 538 - failed evidence, incident, plan and running journals prevent unjournaled bans
+  ---
+  duration_ms: 3.200322
+  type: 'test'
+  ...
+# Subtest: persisted exact cohort prevents duplicate bans even across a new helper invocation
+ok 539 - persisted exact cohort prevents duplicate bans even across a new helper invocation
+  ---
+  duration_ms: 0.640658
+  type: 'test'
+  ...
+# Subtest: uncertain REST and ban confirmation outcomes require review and are not repeated
+ok 540 - uncertain REST and ban confirmation outcomes require review and are not repeated
+  ---
+  duration_ms: 2.724062
+  type: 'test'
+  ...
+# Subtest: different evidence cannot reuse a same-membership uncertain incident to start another ban
+ok 541 - different evidence cannot reuse a same-membership uncertain incident to start another ban
+  ---
+  duration_ms: 1.105442
+  type: 'test'
+  ...
+# Subtest: an applied journal acknowledgement loss preserves durable proof and never replays the ban
+ok 542 - an applied journal acknowledgement loss preserves durable proof and never replays the ban
+  ---
+  duration_ms: 1.153286
+  type: 'test'
+  ...
+# Subtest: spam incident authorization does not exempt unrelated own-bot bans
+ok 543 - spam incident authorization does not exempt unrelated own-bot bans
+  ---
+  duration_ms: 0.593142
+  type: 'test'
+  ...
+# Subtest: caller-reported points cannot authorize a ban below the independently recomputed score
+ok 544 - caller-reported points cannot authorize a ban below the independently recomputed score
+  ---
+  duration_ms: 0.342697
+  type: 'test'
+  ...
+# Subtest: two disjoint recent bursts satisfy the default score threshold independently of supplied points
+ok 545 - two disjoint recent bursts satisfy the default score threshold independently of supplied points
+  ---
+  duration_ms: 7.756893
+  type: 'test'
+  ...
+# Subtest: fresh scoring policy revocation is checked after durable planning
+ok 546 - fresh scoring policy revocation is checked after durable planning
+  ---
+  duration_ms: 0.594056
+  type: 'test'
+  ...
+# Subtest: a fresh cohort may replace a preflight-only incident after cooldown without changing its evidence
+ok 547 - a fresh cohort may replace a preflight-only incident after cooldown without changing its evidence
+  ---
+  duration_ms: 0.959383
+  type: 'test'
+  ...
+# Subtest: preflight-only fresh-cohort attempts honor cooldown and conservative response budgets
+ok 548 - preflight-only fresh-cohort attempts honor cooldown and conservative response budgets
+  ---
+  duration_ms: 1.06567
+  type: 'test'
+  ...
+# Subtest: MariaDB and SDK scored-spam cleanup deletes only journaled actor messages without weakening bans
+    # Subtest: two scored bursts ban first then delete only the exact actor messages across their original channels
+    ok 1 - two scored bursts ban first then delete only the exact actor messages across their original channels
+      ---
+      duration_ms: 152.393022
+      type: 'test'
+      ...
+    # Subtest: a cleanup permission refusal leaves the confirmed ban intact and unrelated messages untouched
+    ok 2 - a cleanup permission refusal leaves the confirmed ban intact and unrelated messages untouched
+      ---
+      duration_ms: 74.455035
+      type: 'test'
+      ...
+    # Subtest: disabled cleanup never plans or deletes messages while the configured scored ban still applies
+    ok 3 - disabled cleanup never plans or deletes messages while the configured scored ban still applies
+      ---
+      duration_ms: 26.584076
+      type: 'test'
+      ...
+    # Subtest: a fetched author mismatch prevents deleting that message without changing the applied ban
+    ok 4 - a fetched author mismatch prevents deleting that message without changing the applied ban
+      ---
+      duration_ms: 65.366375
+      type: 'test'
+      ...
+    # Subtest: uncertain deletion outcomes are journaled and not repeated after a new cleanup worker is constructed
+    ok 5 - uncertain deletion outcomes are journaled and not repeated after a new cleanup worker is constructed
+      ---
+      duration_ms: 52.855876
+      type: 'test'
+      ...
+    1..5
+ok 549 - MariaDB and SDK scored-spam cleanup deletes only journaled actor messages without weakening bans
+  ---
+  duration_ms: 418.028237
+  type: 'test'
+  ...
+# Subtest: scored cleanup commits intent and deletes only the exact verified cohort outside the defense lock
+ok 550 - scored cleanup commits intent and deletes only the exact verified cohort outside the defense lock
+  ---
+  duration_ms: 16.575456
+  type: 'test'
+  ...
+# Subtest: more than one hundred verified IDs are split into Discord-compatible batches
+ok 551 - more than one hundred verified IDs are split into Discord-compatible batches
+  ---
+  duration_ms: 6.518528
+  type: 'test'
+  ...
+# Subtest: a single remaining verified message uses a single delete rather than invalid bulk deletion
+ok 552 - a single remaining verified message uses a single delete rather than invalid bulk deletion
+  ---
+  duration_ms: 2.029162
+  type: 'test'
+  ...
+# Subtest: disabled monitoring, cleanup opt-out and changed score policy cannot submit deletions
+ok 553 - disabled monitoring, cleanup opt-out and changed score policy cannot submit deletions
+  ---
+  duration_ms: 8.7919
+  type: 'test'
+  ...
+# Subtest: forged, duplicate, unrelated and below-threshold score mappings are rejected before deletion
+ok 554 - forged, duplicate, unrelated and below-threshold score mappings are rejected before deletion
+  ---
+  duration_ms: 1.880813
+  type: 'test'
+  ...
+# Subtest: fresh owner and Sentinel exclusions prevent deleting their messages
+ok 555 - fresh owner and Sentinel exclusions prevent deleting their messages
+  ---
+  duration_ms: 2.586225
+  type: 'test'
+  ...
+# Subtest: a changed current membership and human staff exemption stop cleanup
+ok 556 - a changed current membership and human staff exemption stop cleanup
+  ---
+  duration_ms: 2.357718
+  type: 'test'
+  ...
+# Subtest: a missing member after a ban does not prevent deleting their exactly matched spam messages
+ok 557 - a missing member after a ban does not prevent deleting their exactly matched spam messages
+  ---
+  duration_ms: 0.969261
+  type: 'test'
+  ...
+# Subtest: missing channel permissions prevent all delete requests
+ok 558 - missing channel permissions prevent all delete requests
+  ---
+  duration_ms: 1.354258
+  type: 'test'
+  ...
+# Subtest: fetched messages from another author, guild, channel, bot type or webhook are never deleted
+ok 559 - fetched messages from another author, guild, channel, bot type or webhook are never deleted
+  ---
+  duration_ms: 3.795716
+  type: 'test'
+  ...
+# Subtest: a permission or lookup error is accounted for without becoming an unhandled rejection
+ok 560 - a permission or lookup error is accounted for without becoming an unhandled rejection
+  ---
+  duration_ms: 1.346655
+  type: 'test'
+  ...
+# Subtest: ambiguous delete outcomes require review and cannot be repeated by the same evidence after restart
+ok 561 - ambiguous delete outcomes require review and cannot be repeated by the same evidence after restart
+  ---
+  duration_ms: 1.427574
+  type: 'test'
+  ...
+# Subtest: duplicate confirmed cleanup never resubmits immutable message IDs
+ok 562 - duplicate confirmed cleanup never resubmits immutable message IDs
+  ---
+  duration_ms: 0.759931
+  type: 'test'
+  ...
+# Subtest: a failed durable plan or running transition prevents mutation
+ok 563 - a failed durable plan or running transition prevents mutation
+  ---
+  duration_ms: 1.582053
+  type: 'test'
+  ...
+# Subtest: fresh policy revocation during lookup prevents the next delete batch
+ok 564 - fresh policy revocation during lookup prevents the next delete batch
+  ---
+  duration_ms: 2.573786
+  type: 'test'
+  ...
+# Subtest: stop cancels pending work before a paused lookup can submit deletion
+ok 565 - stop cancels pending work before a paused lookup can submit deletion
+  ---
+  duration_ms: 0.602132
+  type: 'test'
+  ...
+# Subtest: cleanup queue capacity stays bounded while one guild lookup is paused
+ok 566 - cleanup queue capacity stays bounded while one guild lookup is paused
+  ---
+  duration_ms: 3.715907
+  type: 'test'
+  ...
+# Subtest: a planned queued cleanup can resume after shutdown while a running job is never replayed
+ok 567 - a planned queued cleanup can resume after shutdown while a running job is never replayed
+  ---
+  duration_ms: 5.596971
+  type: 'test'
+  ...
+# Subtest: cross-channel cleanup checks each channel independently and preserves a forbidden channel
+ok 568 - cross-channel cleanup checks each channel independently and preserves a forbidden channel
+  ---
+  duration_ms: 2.773599
+  type: 'test'
+  ...
+# Subtest: the final channel fetch cannot hide a concurrent cleanup-policy revocation
+ok 569 - the final channel fetch cannot hide a concurrent cleanup-policy revocation
+  ---
+  duration_ms: 1.025363
+  type: 'test'
+  ...
+# Subtest: same-guild serialization respects a zero waiting-queue limit even with a spare global slot
+ok 570 - same-guild serialization respects a zero waiting-queue limit even with a spare global slot
+  ---
+  duration_ms: 5.541679
+  type: 'test'
+  ...
+# Subtest: expired planned rows are retired so an old ten-row head cannot starve fresh reconciliation work
+ok 571 - expired planned rows are retired so an old ten-row head cannot starve fresh reconciliation work
+  ---
+  duration_ms: 8.11402
+  type: 'test'
+  ...
+# Subtest: slash command exposes explicit spam ban while retaining log and timeout actions
+ok 572 - slash command exposes explicit spam ban while retaining log and timeout actions
+  ---
+  duration_ms: 3.608197
+  type: 'test'
+  ...
+# Subtest: explicit spam ban changes only the spam configuration and clearly describes its requirements
+ok 573 - explicit spam ban changes only the spam configuration and clearly describes its requirements
+  ---
+  duration_ms: 2.798217
+  type: 'test'
+  ...
+# Subtest: setting a spam action does not silently enable a disabled gate or monitor
+ok 574 - setting a spam action does not silently enable a disabled gate or monitor
+  ---
+  duration_ms: 0.491706
+  type: 'test'
+  ...
+# Subtest: read-only spam configuration reports effective disabled state and selected ban with no mutation
+ok 575 - read-only spam configuration reports effective disabled state and selected ban with no mutation
+  ---
+  duration_ms: 0.330179
+  type: 'test'
+  ...
+# Subtest: read-only active configuration and supported older actions remain compatible
+ok 576 - read-only active configuration and supported older actions remain compatible
+  ---
+  duration_ms: 2.433076
+  type: 'test'
+  ...
+# Subtest: server-side validation rejects forged actions and malformed bounds before any storage access
+ok 577 - server-side validation rejects forged actions and malformed bounds before any storage access
+  ---
+  duration_ms: 0.783007
+  type: 'test'
+  ...
+# Subtest: score settings persist independently without enabling monitoring or changing the selected action
+ok 578 - score settings persist independently without enabling monitoring or changing the selected action
+  ---
+  duration_ms: 1.030292
+  type: 'test'
+  ...
+# Subtest: read-only configuration uses saved scoring settings and never writes defaults
+ok 579 - read-only configuration uses saved scoring settings and never writes defaults
+  ---
+  duration_ms: 0.922576
+  type: 'test'
+  ...
+# Subtest: score settings reject malformed and out-of-range values before any storage access
+ok 580 - score settings reject malformed and out-of-range values before any storage access
+  ---
+  duration_ms: 2.439606
+  type: 'test'
+  ...
+# Subtest: score settings accept both documented boundaries
+ok 581 - score settings accept both documented boundaries
+  ---
+  duration_ms: 0.818063
+  type: 'test'
+  ...
+# Subtest: uninitialized guilds are directed to setup without writing defaults or touching defense policy
+ok 582 - uninitialized guilds are directed to setup without writing defaults or touching defense policy
+  ---
+  duration_ms: 0.421537
+  type: 'test'
+  ...
+# Subtest: failed configuration persistence cannot be reported as an updated spam policy
+ok 583 - failed configuration persistence cannot be reported as an updated spam policy
+  ---
+  duration_ms: 2.902428
+  type: 'test'
+  ...
+# Subtest: a removed configuration row cannot be acknowledged as an enabled ban policy
+ok 584 - a removed configuration row cannot be acknowledged as an enabled ban policy
+  ---
+  duration_ms: 0.556661
+  type: 'test'
+  ...
+# Subtest: slash command exposes an independent message-cleanup toggle without calling log mutation-free
+ok 585 - slash command exposes an independent message-cleanup toggle without calling log mutation-free
+  ---
+  duration_ms: 1.43997
+  type: 'test'
+  ...
+# Subtest: read-only defaults show cleanup independent of log and require exact-message deletion permissions
+ok 586 - read-only defaults show cleanup independent of log and require exact-message deletion permissions
+  ---
+  duration_ms: 0.366042
+  type: 'test'
+  ...
+# Subtest: explicit cleanup off changes only the cleanup setting and leaves selected member action intact
+ok 587 - explicit cleanup off changes only the cleanup setting and leaves selected member action intact
+  ---
+  duration_ms: 1.066607
+  type: 'test'
+  ...
+# Subtest: explicit cleanup on does not silently enable monitoring or change log to a member sanction
+ok 588 - explicit cleanup on does not silently enable monitoring or change log to a member sanction
+  ---
+  duration_ms: 0.43233
+  type: 'test'
+  ...
+# Subtest: forged cleanup booleans are rejected before configuration access
+ok 589 - forged cleanup booleans are rejected before configuration access
+  ---
+  duration_ms: 1.918774
+  type: 'test'
+  ...
+# Subtest: cleanup persistence failure cannot be acknowledged or audit a successful change
+ok 590 - cleanup persistence failure cannot be acknowledged or audit a successful change
+  ---
+  duration_ms: 2.098918
+  type: 'test'
+  ...
+# Subtest: two distinct fresh bursts exceed default score while one burst cannot ban
+ok 591 - two distinct fresh bursts exceed default score while one burst cannot ban
+  ---
+  duration_ms: 2.47419
+  type: 'test'
+  ...
+# Subtest: score decays with actual Discord message time and expires without a new burst
+ok 592 - score decays with actual Discord message time and expires without a new burst
+  ---
+  duration_ms: 4.218398
+  type: 'test'
+  ...
+# Subtest: expired partial cohorts cannot retain the full original burst score
+ok 593 - expired partial cohorts cannot retain the full original burst score
+  ---
+  duration_ms: 0.215313
+  type: 'test'
+  ...
+# Subtest: message counts and timestamps are derived from evidence rather than extra supplied score fields
+ok 594 - message counts and timestamps are derived from evidence rather than extra supplied score fields
+  ---
+  duration_ms: 0.222905
+  type: 'test'
+  ...
+# Subtest: overlapping cohorts, repeated IDs and incomplete cohorts are rejected
+ok 595 - overlapping cohorts, repeated IDs and incomplete cohorts are rejected
+  ---
+  duration_ms: 0.732705
+  type: 'test'
+  ...
+# Subtest: future, previous-membership and invalid snowflake evidence is rejected
+ok 596 - future, previous-membership and invalid snowflake evidence is rejected
+  ---
+  duration_ms: 0.409745
+  type: 'test'
+  ...
+# Subtest: slow messages cannot be relabeled as a qualifying rate burst
+ok 597 - slow messages cannot be relabeled as a qualifying rate burst
+  ---
+  duration_ms: 0.170635
+  type: 'test'
+  ...
+# Subtest: current owner threshold and window determine eligibility
+ok 598 - current owner threshold and window determine eligibility
+  ---
+  duration_ms: 0.257731
+  type: 'test'
+  ...
+# Subtest: score and evidence budgets are bounded
+ok 599 - score and evidence budgets are bounded
+  ---
+  duration_ms: 6.062958
+  type: 'test'
+  ...
+# Subtest: malformed policy, clocks and membership are rejected before a score is returned
+ok 600 - malformed policy, clocks and membership are rejected before a score is returned
+  ---
+  duration_ms: 0.54057
+  type: 'test'
+  ...
+# Subtest: configured single-burst scoring logs metadata without reading message content
+ok 601 - configured single-burst scoring logs metadata without reading message content
+  ---
+  duration_ms: 4.697636
+  type: 'test'
+  ...
+# Subtest: default score100 requires two disjoint recent bursts before a timeout
+ok 602 - default score100 requires two disjoint recent bursts before a timeout
+  ---
+  duration_ms: 3.549745
+  type: 'test'
+  ...
+# Subtest: explicit spam-ban mode defers to the shared monitor without duplicate scoring or timeout
+ok 603 - explicit spam-ban mode defers to the shared monitor without duplicate scoring or timeout
+  ---
+  duration_ms: 3.279056
+  type: 'test'
+  ...
+# Subtest: durable scored detection and timeout intent precede the Discord mutation
+ok 604 - durable scored detection and timeout intent precede the Discord mutation
+  ---
+  duration_ms: 1.326104
+  type: 'test'
+  ...
+# Subtest: failed score, detection or intent persistence prevents timeout work
+ok 605 - failed score, detection or intent persistence prevents timeout work
+  ---
+  duration_ms: 3.119846
+  type: 'test'
+  ...
+# Subtest: fresh disabled policy or a raised threshold overrides cached eligibility
+ok 606 - fresh disabled policy or a raised threshold overrides cached eligibility
+  ---
+  duration_ms: 0.584587
+  type: 'test'
+  ...
+# Subtest: fresh staff, changed membership and hierarchy prohibit timeout
+ok 607 - fresh staff, changed membership and hierarchy prohibit timeout
+  ---
+  duration_ms: 2.216753
+  type: 'test'
+  ...
+# Subtest: stronger existing timeouts are preserved
+ok 608 - stronger existing timeouts are preserved
+  ---
+  duration_ms: 1.354461
+  type: 'test'
+  ...
+# Subtest: duplicate messages, stale timestamps and cooldown cannot repeat enforcement
+ok 609 - duplicate messages, stale timestamps and cooldown cannot repeat enforcement
+  ---
+  duration_ms: 2.136609
+  type: 'test'
+  ...
+# Subtest: an uncertain timeout result is retained for review and not automatically repeated
+ok 610 - an uncertain timeout result is retained for review and not automatically repeated
+  ---
+  duration_ms: 0.650978
+  type: 'test'
+  ...
+# Subtest: state has hard message and user bounds and expired entries are reclaimed
+ok 611 - state has hard message and user bounds and expired entries are reclaimed
+  ---
+  duration_ms: 2.448539
+  type: 'test'
+  ...
+# Subtest: missing permission data and privileged members are ineligible
+ok 612 - missing permission data and privileged members are ineligible
+  ---
+  duration_ms: 0.227694
+  type: 'test'
+  ...
+# Subtest: member cache eviction during configuration preserves received evidence and fresh timeout checks
+ok 613 - member cache eviction during configuration preserves received evidence and fresh timeout checks
+  ---
+  duration_ms: 0.822121
+  type: 'test'
+  ...
+# Subtest: a membership update during configuration cannot rebind the previous received message
+ok 614 - a membership update during configuration cannot rebind the previous received message
+  ---
+  duration_ms: 0.482531
+  type: 'test'
+  ...
+# Subtest: slow repeated bursts decay and cannot accumulate an old score into punishment
+ok 615 - slow repeated bursts decay and cannot accumulate an old score into punishment
+  ---
+  duration_ms: 2.789686
+  type: 'test'
+  ...
+# Subtest: replaying a scored burst never supplies the second burst
+ok 616 - replaying a scored burst never supplies the second burst
+  ---
+  duration_ms: 0.800691
+  type: 'test'
+  ...
+# Subtest: new membership resets prior message score
+ok 617 - new membership resets prior message score
+  ---
+  duration_ms: 0.822221
+  type: 'test'
+  ...
+# Subtest: policy changes reset existing score before new bursts can authorize timeout
+ok 618 - policy changes reset existing score before new bursts can authorize timeout
+  ---
+  duration_ms: 2.255738
+  type: 'test'
+  ...
+# Subtest: concurrent queued messages drain independent bursts and create one timeout
+ok 619 - concurrent queued messages drain independent bursts and create one timeout
+  ---
+  duration_ms: 1.18066
+  type: 'test'
+  ...
+# Subtest: slow authorization rechecks score decay before a timeout
+ok 620 - slow authorization rechecks score decay before a timeout
+  ---
+  duration_ms: 2.164604
+  type: 'test'
+  ...
+# Subtest: an out-of-band policy revocation during member lookup prevents the timeout
+ok 621 - an out-of-band policy revocation during member lookup prevents the timeout
+  ---
+  duration_ms: 0.560408
+  type: 'test'
+  ...
+# Subtest: failure to deliver an alert cannot repeat an already executed timeout
+ok 622 - failure to deliver an alert cannot repeat an already executed timeout
+  ---
+  duration_ms: 1.421379
+  type: 'test'
+  ...
+# Subtest: a full partially decayed score can roll an old burst out using one bounded pending cohort
+ok 623 - a full partially decayed score can roll an old burst out using one bounded pending cohort
+  ---
+  duration_ms: 334.242866
+  type: 'test'
+  ...
+# Subtest: qualified human spam queues exact scored channel IDs after timeout and outside the defense lock
+ok 624 - qualified human spam queues exact scored channel IDs after timeout and outside the defense lock
+  ---
+  duration_ms: 1.747596
+  type: 'test'
+  ...
+# Subtest: cleanup is independently optional and invalid or missing channel identities never authorize deletion
+ok 625 - cleanup is independently optional and invalid or missing channel identities never authorize deletion
+  ---
+  duration_ms: 4.182193
+  type: 'test'
+  ...
+# Subtest: cleanup failures and notification failures cannot undo or duplicate an applied timeout
+ok 626 - cleanup failures and notification failures cannot undo or duplicate an applied timeout
+  ---
+  duration_ms: 0.778934
+  type: 'test'
+  ...
+# Subtest: scored log mode can clean spam independently of timeout permissions while unsafe membership remains excluded
+ok 627 - scored log mode can clean spam independently of timeout permissions while unsafe membership remains excluded
+  ---
+  duration_ms: 0.752321
+  type: 'test'
+  ...
+# Subtest: channel identity is captured before cache and configuration awaits can change it
+ok 628 - channel identity is captured before cache and configuration awaits can change it
+  ---
+  duration_ms: 0.296481
+  type: 'test'
+  ...
+# Subtest: scanner finds unique plausible Discord token candidates with canonical account segment
+ok 629 - scanner finds unique plausible Discord token candidates with canonical account segment
+  ---
+  duration_ms: 3.094451
+  type: 'test'
+  ...
+# Subtest: scanner excludes JWTs, ordinary dotted text, malformed segments, and excessive lengths
+ok 630 - scanner excludes JWTs, ordinary dotted text, malformed segments, and excessive lengths
+  ---
+  duration_ms: 0.510318
+  type: 'test'
+  ...
+# Subtest: redaction removes token candidates, nested secret fields, explicit secrets, and env secrets
+ok 631 - redaction removes token candidates, nested secret fields, explicit secrets, and env secrets
+  ---
+  duration_ms: 2.337936
+  type: 'test'
+  ...
+# Subtest: redaction supports non-enumerable Error.message, stack, and nested causes
+ok 632 - redaction supports non-enumerable Error.message, stack, and nested causes
+  ---
+  duration_ms: 0.81157
+  type: 'test'
+  ...
+# Subtest: redaction bounds cycles/depth and does not invoke getters or mutate prototypes
+ok 633 - redaction bounds cycles/depth and does not invoke getters or mutate prototypes
+  ---
+  duration_ms: 1.137655
+  type: 'test'
+  ...
+# Subtest: disabled guard and DMs/system messages cause no scans, deletions, or alerts
+ok 634 - disabled guard and DMs/system messages cause no scans, deletions, or alerts
+  ---
+  duration_ms: 1.417901
+  type: 'test'
+  ...
+# Subtest: enabled guard deletes a token leak and emits only six safe metadata fields
+ok 635 - enabled guard deletes a token leak and emits only six safe metadata fields
+  ---
+  duration_ms: 0.291032
+  type: 'test'
+  ...
+# Subtest: own token exact substring detection works even when it is outside known formats
+ok 636 - own token exact substring detection works even when it is outside known formats
+  ---
+  duration_ms: 0.390689
+  type: 'test'
+  ...
+# Subtest: guard includes bot and webhook messages and ignores ordinary content/attachments
+ok 637 - guard includes bot and webhook messages and ignores ordinary content/attachments
+  ---
+  duration_ms: 0.319481
+  type: 'test'
+  ...
+# Subtest: deletion failures still alert critically without logging sensitive exception text
+ok 638 - deletion failures still alert critically without logging sensitive exception text
+  ---
+  duration_ms: 0.601498
+  type: 'test'
+  ...
+# Subtest: undeletable messages warn and callback failures cannot expose token material
+ok 639 - undeletable messages warn and callback failures cannot expose token material
+  ---
+  duration_ms: 2.924193
+  type: 'test'
+  ...
+# Subtest: logger failures cannot suppress own-token alerts and enabled must be boolean
+ok 640 - logger failures cannot suppress own-token alerts and enabled must be boolean
+  ---
+  duration_ms: 2.082337
+  type: 'test'
+  ...
+# Subtest: Turnstile expected token succeeds with bound host/action/session
+ok 641 - Turnstile expected token succeeds with bound host/action/session
+  ---
+  duration_ms: 3.82918
+  type: 'test'
+  ...
+# Subtest: Turnstile challenge must match exactly all three bindings
+ok 642 - Turnstile challenge must match exactly all three bindings
+  ---
+  duration_ms: 0.228008
+  type: 'test'
+  ...
+# Subtest: Siteverify sends secret, token and idempotency key to Cloudflare
+ok 643 - Siteverify sends secret, token and idempotency key to Cloudflare
+  ---
+  duration_ms: 1.767243
+  type: 'test'
+  ...
+# Subtest: Cloudflare validation rejects oversize and empty tokens
+ok 644 - Cloudflare validation rejects oversize and empty tokens
+  ---
+  duration_ms: 0.149543
+  type: 'test'
+  ...
+# Subtest: OAuth tickets are 256 bit random base64url and hash deterministically
+ok 645 - OAuth tickets are 256 bit random base64url and hash deterministically
+  ---
+  duration_ms: 1.20013
+  type: 'test'
+  ...
+# Subtest: Cloudflare test credentials require explicit test configuration
+ok 646 - Cloudflare test credentials require explicit test configuration
+  ---
+  duration_ms: 0.202993
+  type: 'test'
+  ...
+# Subtest: grant verifies the active membership and marks it only after role updates
+ok 647 - grant verifies the active membership and marks it only after role updates
+  ---
+  duration_ms: 5.033557
+  type: 'test'
+  ...
+# Subtest: a security hold blocks grant before any Discord member mutation
+ok 648 - a security hold blocks grant before any Discord member mutation
+  ---
+  duration_ms: 0.907241
+  type: 'test'
+  ...
+# Subtest: an absent or replaced session cannot grant roles
+ok 649 - an absent or replaced session cannot grant roles
+  ---
+  duration_ms: 0.503837
+  type: 'test'
+  ...
+# Subtest: a challenge from an earlier membership or pre-upgrade session fails closed
+ok 650 - a challenge from an earlier membership or pre-upgrade session fails closed
+  ---
+  duration_ms: 1.87779
+  type: 'test'
+  ...
+# Subtest: modified privileged gate role cannot be assigned
+ok 651 - modified privileged gate role cannot be assigned
+  ---
+  duration_ms: 0.504953
+  type: 'test'
+  ...
+# Subtest: hold detected after role calls rolls back only the attempted Verified grant
+ok 652 - hold detected after role calls rolls back only the attempted Verified grant
+  ---
+  duration_ms: 0.759796
+  type: 'test'
+  ...
+# Subtest: failed database completion compensates role changes
+ok 653 - failed database completion compensates role changes
+  ---
+  duration_ms: 2.578946
+  type: 'test'
+  ...
+# Subtest: rejoining between API operations cannot retain the attempted grant
+ok 654 - rejoining between API operations cannot retain the attempted grant
+  ---
+  duration_ms: 0.471595
+  type: 'test'
+  ...
+# Subtest: gate role validation rejects managed, shared, everyone, and uneditable roles
+ok 655 - gate role validation rejects managed, shared, everyone, and uneditable roles
+  ---
+  duration_ms: 0.493806
+  type: 'test'
+  ...
+# Subtest: a compromised manager cannot disable the gate or edit its settings
+ok 656 - a compromised manager cannot disable the gate or edit its settings
+  ---
+  duration_ms: 2.81575
+  type: 'test'
+  ...
+# Subtest: an owner-selected ordinary access role is granted without granting moderation permissions
+ok 657 - an owner-selected ordinary access role is granted without granting moderation permissions
+  ---
+  duration_ms: 1.138961
+  type: 'test'
+  ...
+# Subtest: persistent quarantine blocks verification even if the member no longer has its role
+ok 658 - persistent quarantine blocks verification even if the member no longer has its role
+  ---
+  duration_ms: 0.413222
+  type: 'test'
+  ...
+# Subtest: a live Quarantined role blocks grants even without a persisted quarantine case
+ok 659 - a live Quarantined role blocks grants even without a persisted quarantine case
+  ---
+  duration_ms: 0.213873
+  type: 'test'
+  ...
+# Subtest: quarantine activated during role calls rolls back the attempted Verified grant
+ok 660 - quarantine activated during role calls rolls back the attempted Verified grant
+  ---
+  duration_ms: 2.22932
+  type: 'test'
+  ...
+# Subtest: an external Quarantined role assignment during granting is caught by the postcheck
+ok 661 - an external Quarantined role assignment during granting is caught by the postcheck
+  ---
+  duration_ms: 0.676241
+  type: 'test'
+  ...
+# Subtest: a changed verification-role configuration cannot complete a stale role grant
+ok 662 - a changed verification-role configuration cannot complete a stale role grant
+  ---
+  duration_ms: 0.293892
+  type: 'test'
+  ...
+# Subtest: quarantined members cannot start or reissue a verification challenge
+ok 663 - quarantined members cannot start or reissue a verification challenge
+  ---
+  duration_ms: 0.760622
+  type: 'test'
+  ...
+# Subtest: a permission-free Verified role with a moderation channel allow cannot be assigned
+ok 664 - a permission-free Verified role with a moderation channel allow cannot be assigned
+  ---
+  duration_ms: 0.324825
+  type: 'test'
+  ...
+# Subtest: a newly privileged channel overwrite after role assignment compensates the Verified grant
+ok 665 - a newly privileged channel overwrite after role assignment compensates the Verified grant
+  ---
+  duration_ms: 0.371445
+  type: 'test'
+  ...
+# Subtest: rollback never re-adds an unsafe Unverified role and removes an existing unsafe carrier
+ok 666 - rollback never re-adds an unsafe Unverified role and removes an existing unsafe carrier
+  ---
+  duration_ms: 1.386688
+  type: 'test'
+  ...
+# Subtest: failed Unverified compensation cannot prevent removing the attempted Verified grant
+ok 667 - failed Unverified compensation cannot prevent removing the attempted Verified grant
+  ---
+  duration_ms: 4.629297
+  type: 'test'
+  ...
+# Subtest: failed unsafe-role removal still attempts Verified revocation independently
+ok 668 - failed unsafe-role removal still attempts Verified revocation independently
+  ---
+  duration_ms: 0.965463
+  type: 'test'
+  ...
+# Subtest: starting verification rechecks added Unverified roles and strips unsafe guild or channel permission drift
+ok 669 - starting verification rechecks added Unverified roles and strips unsafe guild or channel permission drift
+  ---
+  duration_ms: 1.081495
+  type: 'test'
+  ...
+# Subtest: starting verification preserves benign Unverified when only the Verified overwrite becomes unsafe
+ok 670 - starting verification preserves benign Unverified when only the Verified overwrite becomes unsafe
+  ---
+  duration_ms: 0.292643
+  type: 'test'
+  ...
+# Subtest: starting verification binds the originally read membership before any gate API call
+ok 671 - starting verification binds the originally read membership before any gate API call
+  ---
+  duration_ms: 0.158843
+  type: 'test'
+  ...
+# Subtest: unconfirmed verified-role changes perform no API reads, database work or member migration
+ok 672 - unconfirmed verified-role changes perform no API reads, database work or member migration
+  ---
+  duration_ms: 2.41075
+  type: 'test'
+  ...
+# Subtest: a fresh owner transfer blocks role configuration before any database operation
+ok 673 - a fresh owner transfer blocks role configuration before any database operation
+  ---
+  duration_ms: 0.556888
+  type: 'test'
+  ...
+# Subtest: an ordinary selected role is persisted and audited atomically without altering members or role definitions
+ok 674 - an ordinary selected role is persisted and audited atomically without altering members or role definitions
+  ---
+  duration_ms: 1.43702
+  type: 'test'
+  ...
+# Subtest: managed, default, higher and colliding gate/quarantine roles cannot become Verified
+ok 675 - managed, default, higher and colliding gate/quarantine roles cannot become Verified
+  ---
+  duration_ms: 6.548396
+  type: 'test'
+  ...
+# Subtest: administrator, moderation and future unknown guild permissions are rejected before writing settings
+ok 676 - administrator, moderation and future unknown guild permissions are rejected before writing settings
+  ---
+  duration_ms: 1.473941
+  type: 'test'
+  ...
+# Subtest: dangerous channel allows on an empty Verified role or existing Unverified role block configuration
+ok 677 - dangerous channel allows on an empty Verified role or existing Unverified role block configuration
+  ---
+  duration_ms: 0.856528
+  type: 'test'
+  ...
+# Subtest: ordinary channel access allows and moderation denies do not prevent choosing the role
+ok 678 - ordinary channel access allows and moderation denies do not prevent choosing the role
+  ---
+  duration_ms: 2.60651
+  type: 'test'
+  ...
+# Subtest: a failed setting update or audit write rolls the transaction back without a committed partial change
+ok 679 - a failed setting update or audit write rolls the transaction back without a committed partial change
+  ---
+  duration_ms: 1.744383
+  type: 'test'
+  ...
+# Subtest: registration exposes an existing-role selector and explicit confirmation rather than a Phase 5 interface
+ok 680 - registration exposes an existing-role selector and explicit confirmation rather than a Phase 5 interface
+  ---
+  duration_ms: 2.61558
+  type: 'test'
+  ...
+# Subtest: successful role selection invalidates the cached guild setting after commit
+ok 681 - successful role selection invalidates the cached guild setting after commit
+  ---
+  duration_ms: 1.863888
+  type: 'test'
+  ...
+1..681
+# tests 757
+# suites 0
+# pass 757
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 25130.694854

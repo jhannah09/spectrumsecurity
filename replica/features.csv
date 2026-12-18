@@ -1,0 +1,117 @@
+feature,area,priority,original,clone,notes
+/verify,Commands,must,Sentinel,done,src/discord/commands.js - Start Turnstile verification
+/security init,Commands,must,Sentinel,done,src/discord/commands.js - Create verification roles and a verification channel (gate remains disabled).
+/security protect,Commands,must,Sentinel,done,"src/discord/commands.js - Explicitly protect channels, then enable join verification."
+/security status,Commands,must,Sentinel,done,src/discord/commands.js - View gate configuration and permission audit.
+/security whoami,Commands,must,Sentinel,done,src/discord/commands.js - Show the fresh Discord server owner ID and your invoking user ID privately.
+/security panel,Commands,must,Sentinel,done,src/discord/commands.js - Repost the verification button in the verification channel.
+/security settings,Commands,must,Sentinel,done,src/discord/commands.js - Edit per-server verification and account-age settings.
+/security disable,Commands,must,Sentinel,done,src/discord/commands.js - Pause new join enforcement (existing channel denies remain).
+/security raid-status,Commands,must,Sentinel,done,src/discord/commands.js - Show live raid state and detection settings.
+/security raid-config,Commands,must,Sentinel,done,src/discord/commands.js - Configure automated join-burst detection.
+/security lockdown,Commands,must,Sentinel,done,src/discord/commands.js - Start or end a manual Discord invite pause.
+/security spam-config,Commands,must,Sentinel,done,src/discord/commands.js - Rate-based spam detection without message content.
+/security alerts,Commands,must,Sentinel,done,src/discord/commands.js - Set a private staff security alert channel.
+/security alert-add,Commands,must,Sentinel,done,src/discord/commands.js - Add a private alert channel for a security event category.
+/security alert-remove,Commands,must,Sentinel,done,src/discord/commands.js - Remove one configured alert destination.
+/security alert-list,Commands,must,Sentinel,done,src/discord/commands.js - List all security alert channels and categories.
+/security alert-test,Commands,must,Sentinel,done,src/discord/commands.js - Send a test message to configured alert destinations.
+/security logs-setup,Commands,must,Sentinel,done,src/discord/commands.js - Auto-create private channels for each security alert category.
+/security logs-status,Commands,must,Sentinel,done,src/discord/commands.js - List Sentinel-managed private log channels.
+/security verified-role,Commands,must,Sentinel,done,src/discord/commands.js - Owner: choose the safe role granted by future successful verifications.
+/security quarantine-setup,Commands,must,Sentinel,done,"src/discord/commands.js - Owner: create Quarantined role, private information channel, and access restrictions."
+/security quarantine,Commands,must,Sentinel,done,src/discord/commands.js - Owner: restrict one member and persist the case across rejoins.
+/security quarantine-release,Commands,must,Sentinel,done,src/discord/commands.js - Owner: release a reviewed case; old verification challenges stay invalid.
+/security quarantine-status,Commands,must,Sentinel,done,src/discord/commands.js - View quarantine configuration and recent active cases.
+/defense status,Commands,must,Sentinel,done,"src/discord/defense-commands.js - View detection policy, verification hold, and permissions."
+/defense mode,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: set observe or enforce. Existing holds require explicit release.
+/defense settings,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: tune rolling-window detection thresholds.
+/defense alerts,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: choose a private channel for incident and token alerts.
+/defense trust,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: manage accounts you control that get a raised anti-nuke threshold.
+/defense setup,Commands,must,Sentinel,done,src/discord/defense-commands.js - Show a guided checklist of what is configured and the next step.
+/defense namefilter,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: flag or quarantine joining members whose names match patterns.
+/defense audit,Commands,must,Sentinel,done,"src/discord/defense-commands.js - Check permissions, role hierarchy and 2FA gaps that would stop Sentinel containing an attacker."
+/defense incidents,Commands,must,Sentinel,done,"src/discord/defense-commands.js - View ten incidents, with open incidents first."
+/defense inspect,Commands,must,Sentinel,done,src/discord/defense-commands.js - Inspect role-action IDs and states for an incident.
+/defense resolve,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: mark one incident reviewed; does not restore roles or release the hold.
+/defense release,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: release verification after all enforcement incidents are resolved.
+/defense restore,Commands,must,Sentinel,done,src/discord/defense-commands.js - Owner: restore one confirmed role removal after resolving its incident.
+/automod setup,Commands,must,Sentinel,done,src/discord/automod.js - Owner: configure native mention/spam filters and optional language presets.
+/automod status,Commands,must,Sentinel,done,src/discord/automod.js - View tracked native rule IDs and definition checks.
+/automod disable,Commands,must,Sentinel,done,src/discord/automod.js - Owner: disable only unchanged rules created and tracked by Sentinel.
+/recovery status,Commands,must,Sentinel,done,src/discord/recovery-commands.js - View recovery configuration and its safety limits.
+/recovery snapshot,Commands,must,Sentinel,done,"src/discord/recovery-commands.js - Capture current roles, channels, overwrites, and supported guild settings."
+/recovery list,Commands,must,Sentinel,done,src/discord/recovery-commands.js - List encrypted snapshots saved for this server.
+/recovery export,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Download an encrypted snapshot; keep the keyring separately.
+/recovery import,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Verify and import an encrypted snapshot for this same server.
+/recovery delete,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Delete an unreferenced snapshot; export a protected copy first.
+/recovery plan,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Create a dry run and safety baseline; no Discord changes are applied.
+/recovery inspect,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Inspect planned changes and durable action status before execution.
+/recovery execute,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Apply one reviewed bounded batch. Does not delete objects or restore member roles.
+/recovery reconcile,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Resolve one uncertain call using exact target and bot audit evidence.
+/recovery cancel,Commands,must,Sentinel,done,src/discord/recovery-commands.js - Stop future actions; existing changes and verification hold remain.
+/recovery report,Commands,must,Sentinel,done,"src/discord/recovery-commands.js - Download the full private plan, per-object results, warnings and ID mappings."
+/recovery timeline,Commands,must,Sentinel,done,"src/discord/recovery-commands.js - Download bounded security, containment, and recovery timeline metadata."
+ClientReady,Events,must,Sentinel,done,"src/index.js#L47 - Initialize startup services, command sync and logs"
+GuildMemberAdd,Events,must,Sentinel,done,"src/index.js#L69 - Queue join alert, assess raid and defense signals, reapply active quarantine before the gate"
+GuildCreate,Events,must,Sentinel,done,src/index.js#L130 - Register guild commands and arrange logs
+GuildAvailable,Events,must,Sentinel,done,src/index.js#L131 - Repeat guild setup when available
+GuildDelete,Events,must,Sentinel,done,src/index.js#L132 - Drop queued sync and log setup
+GuildMemberRemove,Events,must,Sentinel,done,src/index.js#L133 - Invalidate the matching membership challenge without clearing a newer join
+GuildAuditLogEntryCreate,Events,must,Sentinel,done,src/index.js#L146 - Run defense attribution and moderation logging independently
+MessageCreate,Events,must,Sentinel,done,"src/index.js#L162 - Check token exposure, member spam and bot spam"
+ChannelCreate,Events,must,Sentinel,done,src/index.js#L168 - Apply new-channel protection
+ChannelDelete,Events,must,Sentinel,done,src/index.js#L172 - Look up deletion audit evidence
+GuildRoleDelete,Events,must,Sentinel,done,src/index.js#L176 - Look up role deletion evidence
+InteractionCreate,Events,must,Sentinel,done,src/index.js#L181 - Dispatch commands and verification button gate:start
+guild_security,MariaDB,must,Sentinel,done,"001_mariadb.sql - guild_id, enabled, unverified_role_id, verified_role_id, verification_channel_id, min_account_age_days, captcha_timeout_seconds, captcha_max_attempts, captcha_reissue_cooldown_seconds, auto_protect_new_channels, created_at, updated_at, raid_enabled, raid_join_threshold, raid_young_threshold, raid_window_seconds, raid_young_age_days, raid_duration_seconds, spam_enabled, spam_threshold, spam_window_seconds, spam_action, alert_channel_id, raid_mode, quarantine_role_id, quarantine_channel_id, quarantine_enabled, spam_score_threshold, spam_score_window_seconds, spam_delete_messages"
+captcha_sessions,MariaDB,must,Sentinel,done,"001_mariadb.sql - guild_id, user_id, session_id, ticket_hash, browser_hash, attempts, status, issued_ms, expires_ms, locked_until_ms, validating_since_ms, validation_nonce, last_error, updated_ms, membership_ms"
+oauth_states,MariaDB,must,Sentinel,done,"001_mariadb.sql - state_hash, nonce_hash, ticket_hash, expires_ms"
+security_events,MariaDB,must,Sentinel,done,"001_mariadb.sql - id, guild_id, actor_id, event_type, details, created_at"
+raid_states,MariaDB,must,Sentinel,done,"002_phase2_mariadb.sql - guild_id, status, expires_ms, pause_owned, expected_invites_until_ms, reason, triggered_by, updated_ms"
+defense_guilds,MariaDB,must,Sentinel,done,"003_defense.sql - guild_id, policy, hold, updated_ms"
+defense_events,MariaDB,must,Sentinel,done,"003_defense.sql - guild_id, event_id, actor_id, kind, occurred_ms, payload"
+defense_incidents,MariaDB,must,Sentinel,done,"003_defense.sql - id, guild_id, rule_id, actor_id, scope_key, mode, evidence, status, created_ms, resolved_ms"
+defense_actions,MariaDB,must,Sentinel,done,"003_defense.sql - id, incident_id, guild_id, actor_id, role_id, snapshot, status, last_error, created_ms, updated_ms"
+managed_automod_rules,MariaDB,must,Sentinel,done,"006_native_automod.sql - guild_id, slot, rule_id, status, definition, updated_ms"
+guild_alert_channels,MariaDB,must,Sentinel,done,"007_alert_channels.sql - guild_id, category, channel_id, created_at"
+guild_log_channels,MariaDB,must,Sentinel,done,"007_alert_channels.sql - guild_id, category, channel_id, parent_id, created_at"
+recovery_snapshots,MariaDB,must,Sentinel,done,"008_recovery.sql - id, guild_id, actor_id, label, created_ms, key_id, payload, summary"
+recovery_restore_plans,MariaDB,must,Sentinel,done,"008_recovery.sql - id, guild_id, snapshot_id, safety_snapshot_id, actor_id, status, created_ms, expires_ms, updated_ms, payload, reference_report"
+recovery_restore_actions,MariaDB,must,Sentinel,done,"008_recovery.sql - id, guild_id, plan_id, ordinal, kind, old_id, target_id, status, last_error, details, updated_ms"
+recovery_restore_mappings,MariaDB,must,Sentinel,done,"008_recovery.sql - guild_id, plan_id, object_kind, old_id, new_id, status, updated_ms"
+quarantined_members,MariaDB,must,Sentinel,done,"009_quarantine.sql - guild_id, user_id, case_id, status, role_id, member_joined_ms, saved_roles, journal, source, created_ms, updated_ms"
+defense_bot_actions,MariaDB,must,Sentinel,done,"010_bot_bans.sql - id, incident_id, guild_id, actor_id, status, last_error, created_ms, updated_ms"
+spam_cleanup_jobs,MariaDB,must,Sentinel,done,"013_spam_cleanup.sql - id, fingerprint, guild_id, actor_id, membership_ms, triggered_ms, status, payload, result, created_ms, updated_ms, last_error"
+guild_log_channel_plans,MariaDB,must,Sentinel,done,"014_automatic_logs.sql - guild_id, category, id, owner_id, status, channel_id, parent_id, last_error, created_ms, updated_ms"
+schema_migrations,MariaDB,must,Sentinel,done,"src/migrate.js - filename, checksum, applied_at"
+Audit attribution and rolling actor and guild thresholds,Anti-nuke,must,Sentinel,done,src/index.js and /defense settings
+Observe or enforce with grant holds and risky role removal,Anti-nuke,must,Sentinel,done,/defense mode
+Owner review and selective restoration,Anti-nuke,must,Sentinel,done,"/defense inspect, resolve, restore and release"
+Automatic quarantine for confirmed destructive actors,Anti-nuke,must,Wick-inspired,done,src/discord/defense.js and src/security/quarantine.js | Attributed actors and owner policy
+Panic containment and assisted rollback,Anti-nuke,should,Wick-inspired,done,src/security/panic.js | Owner-confirmed channel lockdown; confirmed safe deletion rollback only
+Persistent isolation with saved roles and release,Quarantine,must,Sentinel,done,migration 009 and /security quarantine-release
+Reapply on rejoin before gate,Quarantine,must,Sentinel,done,src/index.js GuildMemberAdd
+Join name matching and isolation,Quarantine,must,Sentinel,done,/defense namefilter
+Detect unauthorized release and quarantine role escalation,Quarantine,must,Wick-inspired,done,src/discord/live-watch.js | Reapplies active quarantine and alerts on protected-role changes
+Panel button or slash challenge,Verification,must,Sentinel,done,src/discord/verification.js
+Discord OAuth and Turnstile,Verification,must,Sentinel,done,src/web/server.js
+Membership-bound grant,Verification,must,Sentinel,done,migrations/004_membership.sql and src/discord/verification.js
+Rate bursts with linear decay,Heat AutoMod,must,Sentinel,done,src/security/spam-score.js
+Optional cleanup of scored messages,Heat AutoMod,must,Sentinel,done,/security spam-config and migration 013
+Native mention and spam filters,Heat AutoMod,must,Sentinel,done,src/discord/automod.js
+Adaptive activity baseline,Heat AutoMod,must,Wick-inspired,done,src/security/heat.js | Per-channel EWMA adjusts heat threshold
+Per-message weighting,Heat AutoMod,must,Wick-inspired,done,"src/security/heat.js | Bounded length, lines, emoji, attachment and mention weights"
+Repeat and link signals,Heat AutoMod,must,Wick-inspired,done,"src/security/heat.js | Optional content intent; HMAC repeat marker, no raw message retention"
+Webhook heat,Heat AutoMod,should,Wick-inspired,done,src/security/heat.js | Separate webhook identities; alerts only
+Escalating timeouts,Heat AutoMod,should,Wick-inspired,done,src/security/spam.js | Membership-bound timeout history escalates within 24 hours
+Admin login and guild picker,Web dashboard,must,Proposed UX,done,apps/dashboard/app and packages/db | Discord OAuth and current owner lookup
+Protection overview and incident detail,Web dashboard,must,Proposed UX,done,apps/dashboard/app/page.tsx | Guild-scoped incident detail and policy
+Security policy editor,Web dashboard,must,Proposed UX,done,"apps/dashboard/app/page.tsx and packages/db/index.ts | Owner, CSRF, revision and transaction checks"
+Case review and release,Web dashboard,must,Proposed UX,partial,"Dashboard inspects/resolves incidents, lists references and releases eligible holds. Unquarantine remains an owner-only bot command."
+Verification failure reference,Verification,P0,no,done,src/web/support.js and apps/dashboard/app/page.tsx | Random session-bound reference; owner view
+Challenge expiry and load guidance,Verification,P0,no,done,"src/web/server.js | Visible deadline, expiry and Turnstile load guidance"
+Stuck member review queue,Moderation,P1,no,partial,Dashboard lists unresolved session references. It does not retry grants; the bot repair worker owns idempotent retries.
+Raid and defense hold explanations,Anti-raid,P1,no,partial,Verification explains active raid and security holds. No resume time is shown when unknown.
+Incident recovery handoff,Anti-nuke,P1,no,done,src/discord/recovery-commands.js | Reports open incidents and recovery blockers; release remains explicit
+Per-server cost and downgrade preview,Pricing,P1,no,todo,Research only. No billing implementation or validated price evidence.

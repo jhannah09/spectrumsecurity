@@ -1,0 +1,15 @@
+# Optional overlay: docker compose -f docker-compose.yml -f docker-compose.recovery.yml up -d
+# Generate the host file first and set RECOVERY_KEY_FILE to its path in .env.
+services:
+  bot:
+    environment:
+      RECOVERY_ENABLED: "true"
+      RECOVERY_KEYS_JSON: ""
+      RECOVERY_KEY_FILE: /run/secrets/sentinel_recovery_keys
+    secrets:
+      - source: sentinel_recovery_keys
+        target: sentinel_recovery_keys
+        mode: 0400
+secrets:
+  sentinel_recovery_keys:
+    file: ${RECOVERY_KEY_FILE:?Set the path to the private host recovery keyring}

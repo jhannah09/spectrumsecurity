@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectrum Security · Component gallery</title><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="gallery.css">
+<body><main>
+<header><strong>SPECTRUM SECURITY</strong><small>Design library &nbsp; / &nbsp; 01</small></header>
+<h1>Security controls</h1><p>Interactive examples with sample data. Changes stay on this page.</p>
+<div class="grid">
+<section><small>01 &nbsp; / &nbsp; Member access</small><h2>Verification</h2>
+<label>Challenge state<select id="state"><option>Pending</option><option>Expired</option><option>Rejected</option><option>Cooldown</option><option>Grant queued</option><option>Granted</option><option>Disabled</option></select></label>
+<div class="box" role="status"><b id="message"></b><p id="help"></p><code id="ref"></code></div>
+<button class="primary" id="verify">Verify account</button></section>
+<section><small>02 &nbsp; / &nbsp; Policy editor</small><h2>Join protection</h2>
+<form id="policy" novalidate><label>Server<select id="guild"><option>Orchard Studio</option><option>North Harbor</option></select></label>
+<label>Joins per minute<input id="limit" type="number" min="1" max="100" required value="12" aria-describedby="hint"></label>
+<p id="hint" role="status">Choose a whole number from 1 to 100.</p>
+<label class="line"><input type="checkbox" checked id="alert"> Notify moderators</label>
+<div class="line"><button class="primary">Review changes</button><button type="reset">Reset</button></div></form></section>
+<section class="wide"><div class="row"><div><small>03 &nbsp; / &nbsp; Incident review</small><h2>Recent activity</h2></div><label>View <select id="view"><option>All cases</option><option>Empty</option><option>Loading</option><option>Stale</option><option>Error</option></select></label></div>
+<p id="notice" role="status"></p><table><caption>Sample security cases</caption><thead><tr><th>Event</th><th>Status</th><th>Case</th></tr></thead><tbody></tbody></table></section>
+<section><small>04 &nbsp; / &nbsp; Setup</small><h2>Permission check</h2>
+<ul><li class="success">✓ &nbsp; Audit log available</li><li class="warning">! &nbsp; Move the bot above the member role</li></ul><button id="login">Preview sign-in</button><p role="status" id="access"></p></section>
+<section><small>05 &nbsp; / &nbsp; Recovery</small><h2>Restore preview</h2><details><summary>2 changes · 1 blocked</summary><p>Create #welcome. Review the missing role before restoring #staff.</p></details><button disabled>Restore channels</button></section>
+</div><p role="status" id="result"></p>
+<dialog aria-labelledby="title"><small>Sample only</small><h2 id="title"></h2><p id="detail"></p><div class="line"><button autofocus id="cancel">Cancel</button><button id="confirm"></button></div></dialog>
+</main><script src="gallery.js"></script></body></html>

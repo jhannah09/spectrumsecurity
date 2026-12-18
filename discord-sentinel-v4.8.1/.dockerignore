@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.git/
+node_modules/
+coverage/
+*.log
+*.zip
+*.pem
+*.key
+npm-debug.log*
+.recovery-keys*.json
+*.recovery-keys.json
+*.sentinel-snapshot.json
+recovery-backups/

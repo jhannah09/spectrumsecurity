@@ -1,0 +1,1 @@
+{"name":"sentinel","private":true,"workspaces":["discord-sentinel-v4.8.1","apps/dashboard","packages/db"],"scripts":{"dashboard":"npm run dev -w @sentinel/dashboard","build":"npm run build -w @sentinel/dashboard","bot":"npm start -w discord-sentinel-phase4-mariadb","test:e2e":"playwright test --config=e2e/playwright.config.ts"}}

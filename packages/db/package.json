@@ -1,0 +1,1 @@
+{"name":"@sentinel/db","version":"1.0.0","private":true,"type":"module","exports":"./index.ts","dependencies":{"mysql2":"3.24.6"}}

@@ -1,0 +1,27 @@
+{
+  "name": "discord-sentinel-phase4-mariadb",
+  "version": "4.8.1",
+  "private": true,
+  "description": "Discord anti-raid and anti-nuke defense with journaled attacking-bot bans, bot spam detection and encrypted recovery",
+  "type": "module",
+  "engines": {
+    "node": ">=24.17.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "migrate": "node src/migrate.js",
+    "register": "node src/register-commands.js",
+    "check": "node scripts/check.js",
+    "test": "node --test",
+    "dev": "node --watch src/index.js",
+    "security:check": "node scripts/security-check.js",
+    "test:mariadb": "node --test test/mariadb.integration.test.js",
+    "recovery:keygen": "node scripts/recovery-keygen.js",
+    "bench:detection": "node scripts/detection-bench.js"
+  },
+  "dependencies": {
+    "discord.js": "14.28.1",
+    "mysql2": "3.24.6",
+    "redis": "^5.12.5"
+  }
+}

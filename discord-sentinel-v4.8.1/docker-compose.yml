@@ -1,0 +1,59 @@
+# Optional standalone Docker setup; NOT needed if MariaDB is already running in XAMPP.
+# Production requires a real Turnstile widget and HTTPS reverse proxy.
+services:
+  mariadb:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: sentinel
+      MARIADB_USER: sentinel
+      MARIADB_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+  bot:
+    build: .
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?Set DISCORD_TOKEN in .env}
+      DISCORD_APPLICATION_ID: ${DISCORD_APPLICATION_ID:?Set DISCORD_APPLICATION_ID in .env}
+      # Web/verification settings are required only while VERIFICATION_ENABLED is true;
+      # the application refuses to start if they are missing in that mode.
+      VERIFICATION_ENABLED: ${VERIFICATION_ENABLED:-true}
+      DISCORD_OAUTH_CLIENT_SECRET: ${DISCORD_OAUTH_CLIENT_SECRET:-}
+      DISCORD_TEST_GUILD_ID: ${DISCORD_TEST_GUILD_ID:-}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-}
+      WEB_PORT: 3000
+      WEB_HOST: 0.0.0.0
+      TOKEN_LEAK_GUARD: ${TOKEN_LEAK_GUARD:-false}
+      RECOVERY_ENABLED: ${RECOVERY_ENABLED:-false}
+      RECOVERY_KEYS_JSON: ${RECOVERY_KEYS_JSON:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      MYSQL_HOST: mariadb
+      MYSQL_PORT: 3306
+      MYSQL_DATABASE: sentinel
+      MYSQL_USER: sentinel
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD}
+      MYSQL_SSL: "false"
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  mariadb_data:

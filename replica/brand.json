@@ -1,0 +1,24 @@
+{
+  "name": "Spectrum Security",
+  "avoid": [
+    "Wick",
+    "Wick Bot"
+  ],
+  "domains": [
+    "wickbot.com",
+    "wick.bot"
+  ],
+  "colors": [
+    "#ffd33d",
+    "#ea4aaa",
+    "#b34bff",
+    "#01feff",
+    "#fde047",
+    "#008cff",
+    "#79ead0",
+    "#38bb83",
+    "#0b1321",
+    "#142237",
+    "#bcf5ee"
+  ]
+}

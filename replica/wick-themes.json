@@ -1,0 +1,1 @@
+{"request_patterns":[],"themes":[{"id":"entry","label":"Verification friction","kind":"complaint","patterns":["cannot write|attachment|verification code"]},{"id":"raid","label":"Raid notice confusion","kind":"complaint","patterns":["raid mode"]},{"id":"pricing","label":"Pricing and billing","kind":"complaint","patterns":["premium|subscription|refund|price"]}]}
